@@ -1,0 +1,92 @@
+namespace portfolio.export
+
+/// Static-site exporter: writes the rendered site into `dist/`.
+/// Run with: `blood run portfolio.export.main`
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        let code: u8 = try {
+            write_site()?
+            std.sys.Stdio.eprintln("exported static site to dist/")
+            0u8
+        } catch {
+            std.sys.IoError { .. } => {
+                std.sys.Stdio.eprintln("export failed: a required source or dist file could not be read or written")
+                1u8
+            }
+            std.Malformed { at } => {
+                std.sys.Stdio.eprintln("export failed: static export smoke check did not pass (check index.html references and nonempty assets; byte ${at})")
+                1u8
+            }
+        }
+        code
+    }
+}
+
+fn write_site() needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let _ = std.sys.Fs.make_dir_all("dist")?
+    let _ = std.sys.write_text("dist/index.html", portfolio.render_page_string())?
+    let _ = std.sys.write_text("dist/style.css", portfolio.SITE_CSS.clone())?
+    let _ = std.sys.write_text("dist/script.js", portfolio.SITE_JS.clone())?
+    let _ = std.sys.write_text("dist/favicon.svg", portfolio.FAVICON_SVG.clone())?
+    let _ = std.sys.write_text("dist/robots.txt", portfolio.ROBOTS_TXT.clone())?
+
+    let profile: Vec<u8> = try {
+        portfolio.profile_bytes()?
+    } catch {
+        std.sys.IoError { .. } => []
+    }
+    if profile.len() > 0 {
+        let _ = std.sys.Fs.make_dir_all("dist/assets")?
+        let _ = std.sys.Fs.write("dist/assets/profile.jpg", profile)?
+    }
+
+    let og_image: Vec<u8> = portfolio.og_image_bytes()?
+    let _ = std.sys.Fs.make_dir_all("dist/assets")?
+    let _ = std.sys.Fs.write("dist/assets/og-card.png", og_image)?
+
+    let cv: Vec<u8> = try {
+        portfolio.cv_bytes()?
+    } catch {
+        std.sys.IoError { .. } => []
+    }
+    if cv.len() > 0 {
+        let _ = std.sys.Fs.write("dist/Aditya-2026.pdf", cv)?
+        std.sys.Stdio.eprintln("copied CV PDF: dist/Aditya-2026.pdf")
+    } else {
+        std.sys.Stdio.eprintln("note: assets/Aditya-2026.pdf not found — dist/Aditya-2026.pdf was not written")
+    }
+    smoke_check()?
+}
+
+fn require_reference(page: str, reference: str, label: str) needs { std.sys.Stdio } fails { std.Malformed } {
+    if !page.contains(reference) {
+        std.sys.Stdio.eprintln("static export smoke check failed: index.html is missing the ${label} reference")
+        fail std.Malformed { at: 0 }
+    }
+}
+
+fn require_nonempty(path: str, label: str) needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let bytes = std.sys.Fs.read(path)?
+    if bytes.is_empty() {
+        std.sys.Stdio.eprintln("static export smoke check failed: ${label} is empty at ${path}")
+        fail std.Malformed { at: 0 }
+    }
+}
+
+fn smoke_check() needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let page = std.sys.Fs.read_text("dist/index.html")?
+    require_reference(page, "href=\"style.css\"", "stylesheet")?
+    require_reference(page, "src=\"script.js\"", "interaction script")?
+    require_reference(page, "href=\"favicon.svg\"", "favicon")?
+    require_reference(page, "src=\"assets/profile.jpg\"", "portrait")?
+    require_reference(page, "href=\"Aditya-2026.pdf\"", "CV")?
+    require_reference(page, "property=\"og:image\" content=\"assets/og-card.png\"", "Open Graph image")?
+
+    require_nonempty("dist/style.css", "stylesheet")?
+    require_nonempty("dist/script.js", "interaction script")?
+    require_nonempty("dist/favicon.svg", "favicon")?
+    require_nonempty("dist/assets/profile.jpg", "portrait")?
+    require_nonempty("dist/Aditya-2026.pdf", "CV")?
+    require_nonempty("dist/assets/og-card.png", "Open Graph image")?
+    std.sys.Stdio.eprintln("static export smoke check passed: HTML references and local assets are present")
+}

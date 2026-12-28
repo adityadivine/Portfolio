@@ -1,0 +1,301 @@
+namespace portfolio
+
+// ---------------------------------------------------------------------------
+// Profile constants — single source of truth for verified resume data
+// ---------------------------------------------------------------------------
+
+pub const NAME: str = "Aditya Raj"
+pub const ROLE: str = "Full-Stack Software Engineer"
+pub const EMAIL: str = "aditya.swe.work@gmail.com"
+pub const PHONE_DISPLAY: str = "+91 6205345832"
+pub const PHONE_HREF: str = "tel:+916205345832"
+pub const LOCATION_SHORT: str = "Bengaluru, IN"
+pub const LOCATION_LONG: str = "Bengaluru, Karnataka, India"
+pub const COMPANY: str = "Commonwealth Bank"
+pub const SIDEBAR_BIO: str = "I turn caffeine into full-stack products that load fast, scale nicely, and only wake me up at 3 AM on special occasions."
+pub const HERO_SUBTITLE: str = "Building scalable, responsive web applications with React.js, Node.js, Express.js, PostgreSQL, Prisma, and MongoDB, containerized with Docker, orchestrated on Kubernetes, and shipped via GitHub Actions CI/CD, with a strong foundation in TypeScript, RESTful APIs, and JWT / OAuth 2.0 / OIDC authentication."
+pub const GITHUB_URL: str = "https://github.com/adityadivine"
+pub const LINKEDIN_URL: str = "https://www.linkedin.com/in/adityadivine/"
+pub const LEETCODE_URL: str = "https://leetcode.com/u/adityadivinepc/"
+pub const BLOOD_URL: str = "https://github.com/anomalyco/blood"
+pub const CV_ROUTE: str = "Aditya-2026.pdf"
+pub const CV_FILE: str = "assets/Aditya-2026.pdf"
+pub const PROFILE_ROUTE: str = "assets/profile.jpg"
+pub const PROFILE_FILE: str = "assets/profile.jpg"
+pub const OG_IMAGE_ROUTE: str = "assets/og-card.png"
+pub const OG_IMAGE_FILE: str = "assets/og-card.png"
+
+// ---------------------------------------------------------------------------
+// Structs
+// ---------------------------------------------------------------------------
+
+pub struct Social {
+    pub label: str,
+    pub url: str,
+}
+
+pub struct Project {
+    pub name: str,
+    pub tagline: str,
+    pub description: str,
+    pub stack: Vec<str>,
+    pub url: str,
+    pub preview: str,
+}
+
+pub struct TimelineEntry {
+    pub period: str,
+    pub title: str,
+    pub org: str,
+    pub detail: str,
+}
+
+pub struct Capability {
+    pub number: str,
+    pub title: str,
+    pub points: Vec<str>,
+}
+
+pub struct Tech {
+    pub name: str,
+    pub category: str,
+    pub glyph: str,
+    pub icon: str,
+}
+
+pub struct Recognition {
+    pub title: str,
+    pub detail: str,
+}
+
+// ---------------------------------------------------------------------------
+// Socials
+// ---------------------------------------------------------------------------
+
+pub fn socials() -> Vec<Social> {
+    let out: Vec<Social> = Vec.with_capacity(3)
+    out.push(Social { label: "LinkedIn", url: LINKEDIN_URL })
+    out.push(Social { label: "GitHub", url: GITHUB_URL })
+    out.push(Social { label: "LeetCode", url: LEETCODE_URL })
+    out
+}
+
+// ---------------------------------------------------------------------------
+// Featured work
+// ---------------------------------------------------------------------------
+
+fn web_stack() -> Vec<str> {
+    let out: Vec<str> = Vec.with_capacity(8)
+    out.push("React.js")
+    out.push("Node.js")
+    out.push("Express.js")
+    out.push("MongoDB")
+    out.push("JavaScript")
+    out.push("Bootstrap")
+    out.push("HTML")
+    out.push("CSS")
+    out
+}
+
+pub fn projects() -> Vec<Project> {
+    let out: Vec<Project> = Vec.with_capacity(4)
+
+    out.push(Project {
+        name: "DEVTRACK",
+        tagline: "Developer Productivity Platform",
+        description: "Full-stack developer tracking platform to manage DSA progress and job applications with dynamic UI updates and persistent data handling.",
+        stack: web_stack(),
+        url: "https://github.com/adityadivine/DevTrack",
+        preview: "devtrack",
+    })
+
+    out.push(Project {
+        name: "WANDERLUST",
+        tagline: "Hotel Booking Platform",
+        description: "Full-stack hotel booking platform with dynamic listings, CRUD operations, and RESTful API integration for seamless data handling.",
+        stack: web_stack(),
+        url: "https://github.com/adityadivine/WanderLust",
+        preview: "wanderlust",
+    })
+
+    out.push(Project {
+        name: "OMNIFOOD",
+        tagline: "Responsive Food Delivery Web App",
+        description: "Responsive food delivery website built with modern UI/UX design principles, ensuring cross-device compatibility and optimized user experience.",
+        stack: web_stack(),
+        url: "https://github.com/adityadivine/Omnifood",
+        preview: "omnifood",
+    })
+
+    let empty: Vec<str> = []
+    out.push(Project {
+        name: "MORE ON GITHUB",
+        tagline: "Open Source & Experiments",
+        description: "Explore additional repositories, experiments, and open-source work directly on GitHub.",
+        stack: empty,
+        url: GITHUB_URL,
+        preview: "github",
+    })
+
+    out
+}
+
+// ---------------------------------------------------------------------------
+// Experience & education
+// ---------------------------------------------------------------------------
+
+pub fn experience() -> Vec<TimelineEntry> {
+    let out: Vec<TimelineEntry> = Vec.with_capacity(4)
+
+    out.push(TimelineEntry {
+        period: "Aug 2026 – Present",
+        title: "Graduate Software Engineer",
+        org: "Commonwealth Bank",
+        detail: "Risk & Finance Tech — Capital & Provisioning Modelling crew. Winner of Launchpad '26 Hackathon.",
+    })
+
+    out.push(TimelineEntry {
+        period: "Sept 2022 – Nov 2025",
+        title: "President",
+        org: "CHIPSET (SRM RMP's Oldest Technical Club)",
+        detail: "Led 100+ member tech community, hackathons, workshops & initiated Competitive Programming domain.",
+    })
+
+    out.push(TimelineEntry {
+        period: "June 2022 – May 2026",
+        title: "B.Tech CSE (Spl. Cybersecurity)",
+        org: "SRM Institute of Science and Technology",
+        detail: "CGPA: 9.965 • University Rank 1",
+    })
+
+    out.push(TimelineEntry {
+        period: "2019 – 2021",
+        title: "Class X (84.6%) & Class XII (82.6%)",
+        org: "Asian School, CBSE",
+        detail: "",
+    })
+
+    out
+}
+
+// ---------------------------------------------------------------------------
+// What I do
+// ---------------------------------------------------------------------------
+
+pub fn capabilities() -> Vec<Capability> {
+    let out: Vec<Capability> = Vec.with_capacity(3)
+
+    let web: Vec<str> = Vec.with_capacity(3)
+    web.push("React.js & TypeScript UIs")
+    web.push("Responsive Tailwind & Bootstrap")
+    web.push("Dynamic state & CRUD flows")
+    out.push(Capability {
+        number: "01",
+        title: "Full-Stack Web Development",
+        points: web,
+    })
+
+    let backend: Vec<str> = Vec.with_capacity(3)
+    backend.push("Node.js & Express.js services")
+    backend.push("RESTful API architecture")
+    backend.push("JWT, OAuth 2.0, OIDC & bcrypt")
+    out.push(Capability {
+        number: "02",
+        title: "Backend, APIs & Security",
+        points: backend,
+    })
+
+    let data: Vec<str> = Vec.with_capacity(3)
+    data.push("PostgreSQL, MongoDB & MySQL")
+    data.push("Prisma, Drizzle, Mongoose, Sequelize")
+    data.push("Docker, Kubernetes, GitHub Actions & RAG")
+    out.push(Capability {
+        number: "03",
+        title: "Databases, DevOps & AI",
+        points: data,
+    })
+
+    out
+}
+
+// ---------------------------------------------------------------------------
+// Tech stack (22 tiles)
+// ---------------------------------------------------------------------------
+
+fn svg_tech(name: str, category: str, icon: str) -> Tech {
+    Tech { name: name.clone(), category: category.clone(), glyph: "", icon: icon.clone() }
+}
+
+fn glyph_tech(name: str, category: str, glyph: str) -> Tech {
+    Tech { name: name.clone(), category: category.clone(), glyph: glyph.clone(), icon: "" }
+}
+
+pub fn tech_stack() -> Vec<Tech> {
+    let out: Vec<Tech> = Vec.with_capacity(22)
+
+    out.push(glyph_tech("C", "Lang", "C"))
+    out.push(glyph_tech("C++", "Lang", "C++"))
+    out.push(glyph_tech("Python", "Lang", "Py"))
+    out.push(glyph_tech("JavaScript", "Lang", "JS"))
+    out.push(glyph_tech("TypeScript", "Lang", "TS"))
+    out.push(glyph_tech("SQL", "Lang", "SQL"))
+    out.push(svg_tech("React.js", "FE", "react"))
+    out.push(svg_tech("Tailwind CSS", "FE", "tailwind"))
+    out.push(svg_tech("Node.js", "BE", "node"))
+    out.push(glyph_tech("Express.js", "BE", "ex"))
+    out.push(svg_tech("PostgreSQL", "DB", "postgres"))
+    out.push(svg_tech("MongoDB", "DB", "mongo"))
+    out.push(glyph_tech("MySQL", "DB", "My"))
+    out.push(svg_tech("Prisma", "ORM", "prisma"))
+    out.push(svg_tech("Drizzle", "ORM", "drizzle"))
+    out.push(svg_tech("Docker", "DevOps", "docker"))
+    out.push(svg_tech("Kubernetes", "DevOps", "kubernetes"))
+    out.push(svg_tech("GitHub Actions", "DevOps", "actions"))
+    out.push(svg_tech("Git", "DevOps", "git"))
+    out.push(svg_tech("JWT / OAuth 2.0", "Auth", "shield"))
+    out.push(svg_tech("RAG", "AI", "chip"))
+    out.push(svg_tech("VS Code", "Tool", "code"))
+
+    out
+}
+
+// ---------------------------------------------------------------------------
+// Achievements & certifications
+// ---------------------------------------------------------------------------
+
+pub fn awards() -> Vec<Recognition> {
+    let out: Vec<Recognition> = Vec.with_capacity(3)
+
+    out.push(Recognition {
+        title: "Launchpad '26 Hackathon Winner",
+        detail: "Commonwealth Bank • 2026",
+    })
+    out.push(Recognition {
+        title: "University Rank 1 — B.Tech CSE",
+        detail: "9.965 CGPA • Rank 2 in Sem 1, Rank 1 every subsequent semester • SRM Institute of Science and Technology • 2022–2026",
+    })
+    out.push(Recognition {
+        title: "Smart India Hackathon 2024",
+        detail: "Led Wasteless Wizards (College-nominated team) • 2024",
+    })
+
+    out
+}
+
+pub fn certifications() -> Vec<Recognition> {
+    let out: Vec<Recognition> = Vec.with_capacity(3)
+
+    out.push(Recognition {
+        title: "AI Fluency Framework & Foundations",
+        detail: "Anthropic",
+    })
+    out.push(Recognition {
+        title: "Claude 101",
+        detail: "Anthropic",
+    })
+    out.push(Recognition {
+        title: "Claude Code in Action",
+        detail: "Anthropic",
+    })
+    out
+}

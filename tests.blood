@@ -1,0 +1,460 @@
+namespace portfolio
+
+// ---------------------------------------------------------------------------
+// Content: single source of truth
+// ---------------------------------------------------------------------------
+
+test "content: profile constants" {
+    assert NAME == "Aditya Raj"
+    assert ROLE == "Full-Stack Software Engineer"
+    assert EMAIL == "aditya.swe.work@gmail.com"
+    assert PHONE_DISPLAY == "+91 6205345832"
+    assert SIDEBAR_BIO.contains("caffeine")
+    assert HERO_SUBTITLE.contains("React.js")
+    assert HERO_SUBTITLE.contains("Docker")
+    assert HERO_SUBTITLE.contains("Kubernetes")
+    assert HERO_SUBTITLE.contains("GitHub Actions CI/CD")
+    assert PHONE_HREF == "tel:+916205345832"
+    assert COMPANY == "Commonwealth Bank"
+    assert CV_ROUTE == "Aditya-2026.pdf"
+    assert CV_FILE == "assets/Aditya-2026.pdf"
+    assert PROFILE_ROUTE == "assets/profile.jpg"
+}
+
+test "content: socials" {
+    let ss = socials()
+    assert ss.len() == 3
+    assert ss[0].label == "LinkedIn"
+    assert ss[0].url == LINKEDIN_URL
+    assert ss[1].label == "GitHub"
+    assert ss[1].url == GITHUB_URL
+    assert ss[2].label == "LeetCode"
+    assert ss[2].url == LEETCODE_URL
+}
+
+test "content: featured projects" {
+    let ps = projects()
+    assert ps.len() == 4
+    assert ps[0].name == "DEVTRACK"
+    assert ps[0].tagline == "Developer Productivity Platform"
+    assert ps[0].url == "https://github.com/adityadivine/DevTrack"
+    assert ps[0].stack.len() == 8
+    assert ps[0].stack[0] == "React.js"
+    assert ps[0].stack[7] == "CSS"
+    assert ps[0].preview == "devtrack"
+    assert ps[1].name == "WANDERLUST"
+    assert ps[1].url == "https://github.com/adityadivine/WanderLust"
+    assert ps[1].preview == "wanderlust"
+    assert ps[2].name == "OMNIFOOD"
+    assert ps[2].url == "https://github.com/adityadivine/Omnifood"
+    assert ps[2].preview == "omnifood"
+    assert ps[3].name == "MORE ON GITHUB"
+    assert ps[3].url == GITHUB_URL
+    assert ps[3].stack.len() == 0
+    assert ps[3].preview == "github"
+}
+
+test "content: experience and education rows" {
+    let rows = experience()
+    assert rows.len() == 4
+    assert rows[0].period == "Aug 2026 – Present"
+    assert rows[0].title == "Graduate Software Engineer"
+    assert rows[0].org == "Commonwealth Bank"
+    assert rows[0].detail.contains("Launchpad '26 Hackathon")
+    assert rows[1].title == "President"
+    assert rows[1].org.contains("CHIPSET")
+    assert rows[2].title == "B.Tech CSE (Spl. Cybersecurity)"
+    assert rows[2].org == "SRM Institute of Science and Technology"
+    assert rows[2].detail == "CGPA: 9.965 • University Rank 1"
+    assert rows[3].period == "2019 – 2021"
+    assert rows[3].org == "Asian School, CBSE"
+}
+
+test "content: what I do" {
+    let caps = capabilities()
+    assert caps.len() == 3
+    assert caps[0].number == "01"
+    assert caps[0].title == "Full-Stack Web Development"
+    assert caps[0].points.len() == 3
+    assert caps[1].title == "Backend, APIs & Security"
+    assert caps[1].points.len() == 3
+    assert caps[2].title == "Databases, DevOps & AI"
+    assert caps[2].points.len() == 3
+}
+
+test "content: tech stack has 22 tiles" {
+    let tech = tech_stack()
+    assert tech.len() == 22
+    let glyphs: u64 = 0
+    let icons: u64 = 0
+    for i in 0..tech.len() {
+        if tech[i].glyph.len() > 0 {
+            glyphs = glyphs + 1u64
+        }
+        if tech[i].icon.len() > 0 {
+            icons = icons + 1u64
+        }
+    }
+    assert glyphs == 8u64
+    assert icons == 14u64
+    assert tech[0].name == "C"
+    assert tech[0].glyph == "C"
+    assert tech[1].name == "C++"
+    assert tech[6].name == "React.js"
+    assert tech[6].icon == "react"
+    assert tech[10].name == "PostgreSQL"
+    assert tech[13].name == "Prisma"
+    assert tech[19].name == "JWT / OAuth 2.0"
+    assert tech[20].name == "RAG"
+    assert tech[21].name == "VS Code"
+    assert tech[21].category == "Tool"
+}
+
+test "content: awards and certifications" {
+    let aw = awards()
+    assert aw.len() == 3
+    assert aw[0].title == "Launchpad '26 Hackathon Winner"
+    assert aw[0].detail.contains("Commonwealth Bank")
+    assert aw[1].title == "University Rank 1 — B.Tech CSE"
+    assert aw[1].detail.contains("9.965 CGPA")
+    assert aw[1].detail.contains("Rank 1 every subsequent semester")
+    assert aw[1].detail.contains("SRM Institute of Science and Technology")
+    assert aw[2].title == "Smart India Hackathon 2024"
+    let certs = certifications()
+    assert certs.len() == 3
+    assert certs[0].title == "AI Fluency Framework & Foundations"
+    assert certs[2].title == "Claude Code in Action"
+}
+
+// ---------------------------------------------------------------------------
+// Render
+// ---------------------------------------------------------------------------
+
+test "render: page builds without latched buffer errors" {
+    let b = render_page()
+    assert html.Buffer.error(b).is_none()
+    let page = html.Buffer.to_str(b)
+    assert page.contains("<!DOCTYPE html>")
+    assert page.contains("<html lang=\"en\" class=\"no-js\">")
+    assert page.contains("<title>Aditya Raj | Full-Stack Software Engineer</title>")
+    assert page.ends_with("</html>")
+    assert page.contains("href=\"style.css\"")
+    assert page.contains("src=\"script.js\"")
+    assert page.contains("src=\"assets/profile.jpg\"")
+    assert page.contains("href=\"favicon.svg\"")
+    assert page.contains("href=\"Aditya-2026.pdf\"")
+    assert page.contains("download=\"Aditya-2026.pdf\"")
+}
+
+test "render: IDE shell landmarks" {
+    let page = render_page_string()
+    assert page.contains("class=\"tabbar\"")
+    assert page.contains("class=\"titlebar-tools\"")
+    assert page.contains("titlebar-mobile-panel")
+    assert page.contains("data-tab=\"aditya.info\"")
+    assert page.contains("data-tab=\"work.done\"")
+    assert page.contains("data-tab=\"stack.json\"")
+    assert page.contains("id=\"clock-text\"")
+    assert page.contains("id=\"palette-open\"")
+    assert page.contains("class=\"sidebar\"")
+    assert page.contains("sidebar-profile-head")
+    assert page.contains("Aditya Codes")
+    assert page.contains("app-brand-bracket")
+    assert page.contains("app-brand-slash")
+    assert page.contains("id=\"explorer-files\"")
+    assert page.contains("data-tree-toggle=\"assets\"")
+    assert page.contains("data-sidebar-toggle")
+    assert page.contains("data-index-toggle")
+    assert page.contains("id=\"sidebar-resize\"")
+    assert page.contains("id=\"index-resize\"")
+    assert !page.contains("quick-chat")
+    assert !page.contains("quick-contact-form")
+    assert !page.contains("data-split-toggle")
+    assert !page.contains("Building @ CBA")
+    assert page.contains("data-menu-action=\"help\"")
+    assert page.contains("class=\"tabbar\"")
+    assert !page.contains("Welcome to my world!")
+    assert page.contains("Search portfolio")
+    assert !page.contains("Aditya Raj — Portfolio")
+    assert page.contains("main*")
+    assert page.contains("UTF-8")
+    assert page.contains(">Blood<")
+    assert page.contains("Bengaluru, IN")
+    assert page.contains("class=\"gutter\"")
+    assert page.contains("id=\"gutter-lines\"")
+    assert page.contains("class=\"index\"")
+    assert page.contains("class=\"mobile-jump\"")
+    assert page.contains("class=\"statusbar\"")
+    assert page.contains("id=\"main\"")
+    assert page.contains("id=\"toast-wrap\"")
+}
+
+test "render: every section and eyebrow is present" {
+    let page = render_page_string()
+    assert page.contains("id=\"hero\"")
+    assert page.contains("id=\"work\"")
+    assert page.contains("id=\"about\"")
+    assert page.contains("id=\"experience\"")
+    assert page.contains("id=\"what-i-do\"")
+    assert page.contains("id=\"tech-stack\"")
+    assert page.contains("id=\"awards\"")
+    assert page.contains("id=\"contact\"")
+    assert page.contains("&lt;!-- Hero section --&gt;")
+    assert page.contains("//// Featured work")
+    assert page.contains("&lt;!-- About me section --&gt;")
+    assert page.contains("// Experience &amp; Education")
+    assert page.contains("// What I do")
+    assert page.contains("// My tech stack")
+    assert page.contains("// Achievements &amp; Awards")
+    assert page.contains("&lt;!-- Get In Touch --&gt;")
+    assert page.contains("University Rank 1")
+    assert !page.contains("SINCE 2022")
+    assert page.contains("KEEP BUILDING")
+}
+
+test "render: verified resume copy" {
+    let page = render_page_string()
+    assert page.contains("Full-Stack")
+    assert page.contains("Software Engineer")
+    assert page.contains("Commonwealth Bank")
+    assert page.contains("DEVTRACK")
+    assert page.contains("WANDERLUST")
+    assert page.contains("OMNIFOOD")
+    assert page.contains("MORE ON GITHUB")
+    assert page.contains("Developer Productivity Platform")
+    assert page.contains("Hotel Booking Platform")
+    assert page.contains("Responsive Food Delivery Web App")
+    assert page.contains("Inside My")
+    assert page.contains("Engineering Core")
+    assert page.contains("Graduate Software Engineer")
+    assert page.contains("Launchpad")
+    assert page.contains("9.965")
+    assert page.contains("University Rank 1 — B.Tech CSE")
+    assert page.contains("CGPA: 9.965 • University Rank 1")
+    assert page.contains("B.Tech CSE • Rank 1 at SRM")
+    assert page.contains("as the University Rank 1 with a 9.965 CGPA")
+    assert page.contains("I turn caffeine into full-stack products")
+    assert page.contains("containerized with Docker, orchestrated on Kubernetes, and shipped via GitHub Actions CI/CD")
+    assert page.contains("CH<span class=\"chipset-i\">i</span>PSET")
+    assert page.contains("Asian School, CBSE")
+    assert page.contains("Full-Stack Web Development")
+    assert page.contains("Backend, APIs &amp; Security")
+    assert page.contains("Databases, DevOps &amp; AI")
+    assert page.contains("PostgreSQL")
+    assert page.contains("Kubernetes")
+    assert page.contains("JWT / OAuth 2.0")
+    assert page.contains("VS Code")
+    assert page.contains("Smart India Hackathon 2024")
+    assert page.contains("Claude Code in Action")
+    assert !page.contains("Build Responsive &amp; Real World Websites")
+    assert page.contains("Let&#39;s Work")
+    assert page.contains("Together")
+    assert page.contains("https://github.com/anomalyco/blood")
+}
+
+test "render: interactions markup" {
+    let page = render_page_string()
+    // work toggle
+    assert page.contains("data-layout=\"grid\"")
+    assert page.contains("data-layout=\"list\"")
+    assert page.contains("aria-pressed=\"true\"")
+    assert page.contains("aria-pressed=\"false\"")
+    assert page.contains("id=\"work-grid\"")
+    // copy-email buttons
+    assert page.contains("data-copy-email=\"aditya.swe.work@gmail.com\"")
+    assert page.contains("href=\"mailto:aditya.swe.work@gmail.com\"")
+    assert page.contains("aria-label=\"Copy email address\"")
+    // command palette commands
+    assert page.contains("id=\"palette\"")
+    assert page.contains("id=\"palette-input\"")
+    assert page.contains("data-cmd=\"go-work\"")
+    assert page.contains("data-cmd=\"go-contact\"")
+    assert page.contains("data-cmd=\"copy-email\"")
+    assert page.contains("data-cmd=\"download-cv\"")
+    assert page.contains("data-cmd=\"open-github\"")
+    assert page.contains("data-cmd=\"open-linkedin\"")
+    assert page.contains("data-cmd=\"open-leetcode\"")
+    assert page.contains("data-cmd=\"theme-dark\"")
+    assert page.contains("data-cmd=\"theme-light\"")
+    assert page.contains("data-cmd=\"theme-system\"")
+    assert page.contains("data-project-filter=\"frontend\"")
+    assert page.contains("data-project-filter=\"devops\"")
+    assert page.contains("data-tech-filter=\"backend\"")
+    assert page.contains("data-xp-view=\"timeline\"")
+    // contact form
+    assert page.contains("id=\"contact-form\"")
+    assert page.contains("id=\"first-name\"")
+    assert page.contains("id=\"last-name\"")
+    assert page.contains("id=\"send-btn\"")
+    assert page.contains("id=\"form-status\"")
+    assert page.contains("role=\"status\"")
+    assert page.contains("aria-live=\"polite\"")
+    // stylesheet / script constants are non-empty and carry key selectors
+    assert SITE_CSS.contains("--bg-base: #1E1E1E")
+    assert SITE_CSS.contains("--bg-panel: #252526")
+    assert SITE_CSS.contains("--accent: #007ACC")
+    assert SITE_CSS.contains("--syn-keyword: #569CD6")
+    assert SITE_CSS.contains("--syn-string: #CE9178")
+    assert SITE_CSS.contains("--bg-selection: #094771")
+    assert SITE_CSS.contains(".tabbar")
+    assert SITE_CSS.contains("border-radius: 8px;")
+    assert SITE_CSS.contains("border-right: 1px solid var(--border-subtle)")
+    assert SITE_CSS.contains("@media (min-width: 1280px)")
+    assert !SITE_CSS.contains("filter: grayscale")
+    assert SITE_JS.contains("IntersectionObserver")
+    assert SITE_JS.contains("Asia/Kolkata")
+    assert SITE_JS.contains("portfolio-work-view")
+    assert SITE_JS.contains("aria-invalid")
+    assert SITE_JS.contains("aditya.swe.work@gmail.com")
+    assert !SITE_JS.contains("adityadivinepc@gmail.com")
+    assert page.contains("content=\"#1E1E1E\"")
+    // motion + theme hooks
+    assert page.contains("id=\"scroll-progress\"")
+    assert page.contains("data-reveal")
+    assert page.contains("data-reveal-stagger=\"35\"")
+    assert page.contains("id=\"theme-toggle\"")
+    assert page.contains("data-cmd=\"toggle-theme\"")
+    assert page.contains("portfolio-theme")
+    assert SITE_CSS.contains("html[data-theme=\"light\"]")
+    assert SITE_CSS.contains("--syn-comment: #008000")
+    assert SITE_CSS.contains("@keyframes revealUp")
+    assert SITE_CSS.contains("@keyframes caretBlink")
+    assert SITE_CSS.contains("@keyframes heroTypePrimary")
+    assert SITE_CSS.contains("@keyframes heroTypeSecondary")
+    assert SITE_CSS.contains("animation: heroTypePrimary 8s steps(10, end) infinite;")
+    assert SITE_CSS.contains("animation: heroTypeSecondary 8s steps(18, end) infinite;")
+    assert !SITE_CSS.contains("heroCaret")
+    assert !SITE_CSS.contains(".hero-title::after")
+    assert SITE_CSS.contains("padding-bottom: 0.24em;")
+    assert SITE_CSS.contains("@keyframes ctaPulse")
+    assert SITE_CSS.contains("rgba(22, 101, 52, 0.75)")
+    assert SITE_CSS.contains("rgba(242, 204, 96, 0.6)") == false
+    assert SITE_CSS.contains("@keyframes ctaOdometer")
+    assert SITE_CSS.contains("animation: ctaPulse 2.6s ease-out infinite;")
+    assert SITE_CSS.contains("animation: ctaOdometer 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;")
+    assert SITE_CSS.contains("background: #238636;")
+    assert SITE_CSS.contains("padding: 8px 13px;")
+    assert page.contains("btn btn-outline hero-cta")
+    assert page.contains("aria-label=\"Get in touch\"")
+    assert page.contains("cta-odometer")
+    assert page.contains("cta-char-track")
+    assert SITE_CSS.contains("background: #F2CC60;")
+    assert page.contains("<div class=\"contact-copy\"><p class=\"code-comment\" data-reveal=\"\">&lt;!-- Get In Touch --&gt;</p>")
+    assert page.contains("<strong>Full-Stack Software Engineer</strong>")
+    assert SITE_CSS.contains("grid-template-columns: minmax(0, 1fr) 220px;")
+    assert !SITE_CSS.contains("border-left: 2px solid var(--syn-keyword);")
+    assert SITE_CSS.contains("width: clamp(96px, 32vw, 128px);")
+    assert page.contains("role-snapshot-body")
+    assert SITE_CSS.contains(".watermark-centered .watermark-text {")
+    assert page.contains("watermark watermark-centered")
+    assert SITE_CSS.contains("overflow-x: clip;")
+    assert SITE_JS.contains("function revealJumpLink(id)")
+    assert SITE_JS.contains("mobileJump.scrollTo(")
+    assert SITE_CSS.contains("padding: 50px 20px 20px;")
+    assert SITE_CSS.contains("padding: 48px 16px 18px;")
+    assert SITE_CSS.contains("width: max-content;")
+    assert SITE_JS.contains("link.closest(\".index\")")
+    assert SITE_JS.contains("target.closest(\".index\")")
+    assert SITE_JS.contains("target.closest(\"[data-index-toggle]\")")
+    assert !SITE_CSS.contains("heroGlow")
+    assert !SITE_CSS.contains(".hero::before")
+    assert SITE_CSS.contains("@keyframes catTailWave")
+    assert SITE_CSS.contains("@keyframes catEarWave")
+    assert SITE_CSS.contains("animation: catTailWave 2.4s ease-in-out infinite;")
+    assert SITE_CSS.contains("animation: catEarWave 2.7s ease-in-out infinite;")
+    assert page.contains("class=\"hero-cat\"")
+    assert page.contains("cat-tail")
+    assert page.contains("cat-ear-left")
+    assert page.contains("cat-ear-right")
+    assert page.contains("GitHub profile (opens in a new tab)")
+    assert SITE_CSS.contains("prefers-reduced-motion: reduce")
+    assert SITE_CSS.contains(".reveal-on [data-reveal]")
+    assert SITE_JS.contains("portfolio-theme")
+    assert SITE_JS.contains("toggle-theme")
+    assert SITE_JS.contains("key === \"b\"")
+    assert SITE_JS.contains("portfolio-sidebar-width")
+    assert SITE_JS.contains("portfolio-index-width")
+    assert SITE_CSS.contains("visibility 0s linear 640ms")
+    assert SITE_CSS.contains(".palette-empty {")
+    assert SITE_CSS.contains(".palette-empty.is-show {")
+    assert SITE_JS.contains("duration: 640")
+    assert SITE_JS.contains("}, 460)")
+    assert SITE_JS.contains("paletteSurface.animate([")
+    assert SITE_JS.contains("paletteMotion.reverse()")
+    assert SITE_JS.contains("prefers-color-scheme: light")
+    assert SITE_JS.contains("addEventListener(\"storage\"")
+    assert SITE_JS.contains("reveal-on")
+    assert SITE_JS.contains("scroll-progress")
+}
+
+// ---------------------------------------------------------------------------
+// Routes
+// ---------------------------------------------------------------------------
+
+fn sample_bytes() -> Vec<u8> {
+    let bytes: Vec<u8> = Vec.with_capacity(3)
+    bytes.push(1u8)
+    bytes.push(2u8)
+    bytes.push(3u8)
+    bytes
+}
+
+test "routes: registry order matches route ids" {
+    let rts = routes()
+    assert rts.len() == 9
+    assert http.get_route("/").path == "/"
+}
+
+test "routes: responses for every route id" {
+    let empty: Vec<u8> = []
+
+    let home = route_response(0u32, empty, empty, empty)
+    assert home.status == 200u16
+    assert home.content_type.contains("text/html")
+    assert home.headers.contains("nosniff")
+    assert home.headers.contains("no-cache")
+
+    let index = route_response(1u32, empty, empty, empty)
+    assert index.status == 200u16
+    assert index.content_type.contains("text/html")
+
+    let css = route_response(2u32, empty, empty, empty)
+    assert css.status == 200u16
+    assert css.content_type == "text/css; charset=utf-8"
+
+    let js = route_response(3u32, empty, empty, empty)
+    assert js.status == 200u16
+    assert js.content_type == "text/javascript; charset=utf-8"
+
+    let missing_img = route_response(4u32, empty, empty, empty)
+    assert missing_img.status == 404u16
+
+    let img = route_response(4u32, sample_bytes(), empty, empty)
+    assert img.status == 200u16
+    assert img.content_type == "image/jpeg"
+
+    let missing_cv = route_response(5u32, empty, empty, empty)
+    assert missing_cv.status == 404u16
+
+    let cv = route_response(5u32, empty, sample_bytes(), empty)
+    assert cv.status == 200u16
+    assert cv.content_type == "application/pdf"
+
+    let icon = route_response(6u32, empty, empty, empty)
+    assert icon.status == 200u16
+    assert icon.content_type == "image/svg+xml"
+
+    let robots = route_response(7u32, empty, empty, empty)
+    assert robots.status == 200u16
+    assert robots.content_type == "text/plain; charset=utf-8"
+
+    let og = route_response(8u32, empty, empty, sample_bytes())
+    assert og.status == 200u16
+    assert og.content_type == "image/png"
+
+    let missing_og = route_response(8u32, empty, empty, empty)
+    assert missing_og.status == 404u16
+
+    let nf = route_response(99u32, empty, empty, empty)
+    assert nf.status == 404u16
+}

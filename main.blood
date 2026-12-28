@@ -1,0 +1,137 @@
+namespace portfolio
+
+// Route ids:
+//   0 = `/`                    5 = `/Aditya-2026.pdf`
+//   1 = `/index.html`          6 = `/favicon.svg`
+//   2 = `/style.css`           7 = `/robots.txt`
+//   3 = `/script.js`
+//   4 = `/assets/profile.jpg`     8 = `/assets/og-card.png`
+
+/// The profile photo as bytes, or `IoError` when `assets/profile.jpg` is missing.
+pub fn profile_bytes() -> Vec<u8> needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.Fs.read(PROFILE_FILE)?
+}
+
+/// The CV PDF as bytes, or `IoError` when `assets/Aditya-2026.pdf` is missing.
+pub fn cv_bytes() -> Vec<u8> needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.Fs.read(CV_FILE)?
+}
+
+/// The Open Graph card image as bytes, or `IoError` when it is missing.
+pub fn og_image_bytes() -> Vec<u8> needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.Fs.read(OG_IMAGE_FILE)?
+}
+
+/// Route table. Indices are the route ids used by `route_response`.
+pub fn routes() -> Vec<http.Endpoint> {
+    let out: Vec<http.Endpoint> = Vec.with_capacity(9)
+    out.push(http.get_route("/"))
+    out.push(http.get_route("/index.html"))
+    out.push(http.get_route("/style.css"))
+    out.push(http.get_route("/script.js"))
+    out.push(http.get_route("/assets/profile.jpg"))
+    out.push(http.get_route("/Aditya-2026.pdf"))
+    out.push(http.get_route("/favicon.svg"))
+    out.push(http.get_route("/robots.txt"))
+    out.push(http.get_route("/assets/og-card.png"))
+    out
+}
+
+fn respond_page() -> http.Response {
+    let b = render_page()
+    let r0 = http.Response.html(200, move b.finish())
+    let r1 = r0.with_added_header("X-Content-Type-Options", "nosniff")
+    let r2 = r1.with_added_header("Referrer-Policy", "strict-origin-when-cross-origin")
+    r2.with_added_header("Cache-Control", "no-cache")
+}
+
+/// Pure mapping from a matched route id to its HTTP response.
+/// Kept free of the `http.App` service so it can be unit tested directly.
+pub fn route_response(route: u32, profile: Vec<u8>, cv: Vec<u8>, og: Vec<u8>) -> http.Response {
+    match route {
+        0u32 | 1u32 => respond_page(),
+        2u32 => http.Response.text(200, SITE_CSS.clone()).with_content_type("text/css; charset=utf-8"),
+        3u32 => http.Response.text(200, SITE_JS.clone()).with_content_type("text/javascript; charset=utf-8"),
+        4u32 => {
+            if profile.is_empty() {
+                http.Response.text(404, "profile image not found")
+            } else {
+                http.Response.bytes(200, profile.clone()).with_content_type("image/jpeg")
+            }
+        }
+        5u32 => {
+            if cv.is_empty() {
+                http.Response.text(404, "CV PDF not found — add assets/Aditya-2026.pdf")
+            } else {
+                http.Response.bytes(200, cv.clone())
+                    .with_content_type("application/pdf")
+                    .with_added_header("Content-Disposition", "inline; filename=\"Aditya-2026.pdf\"")
+            }
+        }
+        6u32 => http.Response.text(200, FAVICON_SVG.clone()).with_content_type("image/svg+xml"),
+        7u32 => http.Response.text(200, ROBOTS_TXT.clone()).with_content_type("text/plain; charset=utf-8"),
+        8u32 => {
+            if og.is_empty() {
+                http.Response.text(404, "Open Graph image not found")
+            } else {
+                http.Response.bytes(200, og.clone()).with_content_type("image/png")
+            }
+        }
+        _ => http.Response.text(404, "not found"),
+    }
+}
+
+/// The portfolio HTTP application: serves the HTML page, stylesheet, script and assets.
+pub layer Portfolio(profile: Vec<u8>, cv: Vec<u8>, og: Vec<u8>): http.App {
+    fn routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+        let rts: Vec<http.Endpoint> = routes()
+        for i in 0..rts.len() {
+            b.add_endpoint(rts[i], i.to_u32())?
+        }
+    }
+
+    fn handle(mut req: http.Request) -> http.Response {
+        if http.unmatched_response(req) is .Some(res) {
+            return res
+        }
+        route_response(req.route_id(), profile, cv, og)
+    }
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        let profile: Vec<u8> = try {
+            profile_bytes()?
+        } catch {
+            std.sys.IoError { .. } => []
+        }
+        let cv: Vec<u8> = try {
+            cv_bytes()?
+        } catch {
+            std.sys.IoError { .. } => []
+        }
+        let og: Vec<u8> = try {
+            og_image_bytes()?
+        } catch {
+            std.sys.IoError { .. } => []
+        }
+        let code: u8 = provide { Portfolio(profile, cv, og) } {
+            std.sys.Stdio.eprintln("Aditya Raj portfolio running at http://127.0.0.1:3000")
+            std.sys.Stdio.eprintln("export static site: blood run portfolio.export.main")
+            try {
+                http.serve(3000)?
+                0u8
+            } catch {
+                std.sys.IoError { .. } => {
+                    std.sys.Stdio.eprintln("error: failed to serve HTTP on 127.0.0.1:3000")
+                    1u8
+                }
+                err => {
+                    std.sys.Stdio.eprintln("error: ${std.text.show(err)}")
+                    1u8
+                }
+            }
+        }
+        code
+    }
+}

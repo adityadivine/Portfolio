@@ -1,0 +1,1603 @@
+namespace portfolio
+
+// ---------------------------------------------------------------------------
+// Inline monochrome icons (1.75px stroke, 24px grid, currentColor)
+// ---------------------------------------------------------------------------
+
+const ICON_FILE_CODE: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m10 13-2 2 2 2"/><path d="m14 17 2-2-2-2"/></svg>"###
+
+const ICON_CHECK_CIRCLE: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>"###
+
+const ICON_BRACES: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>"###
+
+const ICON_ARROW_RIGHT: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>"###
+
+const ICON_ARROW_UP_RIGHT: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>"###
+
+const ICON_MAIL: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>"###
+
+const ICON_GITHUB: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>"###
+
+const ICON_LINKEDIN: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>"###
+
+const ICON_CODE: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>"###
+
+const ICON_BRIEFCASE: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>"###
+
+const ICON_PIN: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>"###
+
+const ICON_GRAD: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>"###
+
+const ICON_PHONE: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>"###
+
+const ICON_COPY: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>"###
+
+const ICON_DOWNLOAD: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>"###
+
+const ICON_GRID: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>"###
+
+const ICON_LIST: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></svg>"###
+
+const ICON_PANEL_TRIANGLE: str = r###"<svg class="ic panel-triangle" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 3 5 12l13 9V3Z"/></svg>"###
+
+const ICON_CLOCK: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>"###
+
+const ICON_BRANCH: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>"###
+
+const ICON_HASH: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg>"###
+
+const ICON_SEARCH: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>"###
+
+const ICON_USER: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>"###
+
+const ICON_LAYERS: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>"###
+
+const ICON_CPU: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>"###
+
+const ICON_AWARD: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg>"###
+
+const ICON_SEND: str = r###"<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>"###
+
+const ICON_SUN: str = r###"<svg class="ic ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>"###
+
+const ICON_MOON: str = r###"<svg class="ic ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>"###
+
+const HERO_CTA_LABEL: str = r###"<span class="cta-odometer" aria-hidden="true"><span class="cta-char"><span class="cta-char-track"><span class="cta-char-face">G</span><span class="cta-char-face">G</span></span></span><span class="cta-char"><span class="cta-char-track"><span class="cta-char-face">e</span><span class="cta-char-face">e</span></span></span><span class="cta-char"><span class="cta-char-track"><span class="cta-char-face">t</span><span class="cta-char-face">t</span></span></span><span class="cta-space"></span><span class="cta-char"><span class="cta-char-track"><span class="cta-char-face">i</span><span class="cta-char-face">i</span></span></span><span class="cta-char"><span class="cta-char-track"><span class="cta-char-face">n</span><span class="cta-char-face">n</span></span></span><span class="cta-space"></span><span class="cta-char"><span class="cta-char-track"><span class="cta-char-face">t</span><span class="cta-char-face">t</span></span></span><span class="cta-char"><span class="cta-char-track"><span class="cta-char-face">o</span><span class="cta-char-face">o</span></span></span><span class="cta-char"><span class="cta-char-track"><span class="cta-char-face">u</span><span class="cta-char-face">u</span></span></span><span class="cta-char"><span class="cta-char-track"><span class="cta-char-face">c</span><span class="cta-char-face">c</span></span></span><span class="cta-char"><span class="cta-char-track"><span class="cta-char-face">h</span><span class="cta-char-face">h</span></span></span></span>"###
+
+const HERO_CAT_SVG: str = r###"<svg class="hero-cat-svg" viewBox="0 0 240 216" fill="currentColor" aria-hidden="true" focusable="false"><g class="cat-tail"><path d="M 158 158 C 190 164 216 147 216 122 C 216 102 199 90 185 99 C 175 106 176 122 188 127 C 195 130 202 126 204 120" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M 84 108 C 68 122 61 146 65 165 C 68 179 79 188 93 190 C 101 191 108 187 112 181 L 116 175 C 118 172 122 172 124 175 L 128 181 C 132 187 139 191 147 190 C 161 188 172 179 175 165 C 179 146 172 122 156 108 Z"/><g class="cat-ear-left"><path d="M 66 60 C 59 38 63 15 74 8 C 88 14 103 29 112 46 Z"/></g><g class="cat-ear-right"><path d="M 174 60 C 181 38 177 15 166 8 C 152 14 137 29 128 46 Z"/></g><path d="M 60 79 C 60 50 85 35 120 35 C 155 35 180 50 180 79 C 180 104 157 122 120 122 C 83 122 60 104 60 79 Z"/></svg>"###
+
+// ---------------------------------------------------------------------------
+// Tech stack tile marks (28px, monochrome)
+// ---------------------------------------------------------------------------
+
+fn tech_svg(body: str) -> str {
+    let wrap: str = r###"<svg class="tech-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">"###
+    let tail: str = "</svg>"
+    "${wrap}${body}${tail}"
+}
+
+// ---------------------------------------------------------------------------
+// Small Buffer helpers
+// ---------------------------------------------------------------------------
+
+fn meta_icon(mut b: html.Buffer, icon: str) {
+    b.open("span", [("class", "meta-icon"), ("aria-hidden", "true")])
+    b.raw_trusted(icon)
+    b.close("span")
+}
+
+fn meta_text(mut b: html.Buffer, icon: str, text: str) {
+    b.open("li", [("class", "meta-item")])
+    meta_icon(mut b, icon)
+    b.element("span", [("class", "meta-text")], text)
+    b.close("li")
+}
+
+// ---------------------------------------------------------------------------
+// VS Code workbench chrome
+// ---------------------------------------------------------------------------
+
+fn render_appbar(mut b: html.Buffer) {
+    b.open("header", [("class", "app-titlebar"), ("aria-label", "Application bar")])
+    b.open("span", [("class", "app-brand"), ("aria-label", "Aditya Codes < / >")])
+    b.element("span", [("class", "app-brand-name")], "Aditya Codes")
+    b.open("span", [("class", "app-brand-mark"), ("aria-hidden", "true")])
+    b.element("span", [("class", "app-brand-bracket")], "<")
+    b.element("span", [("class", "app-brand-slash")], "/")
+    b.element("span", [("class", "app-brand-bracket")], ">")
+    b.close("span")
+    b.close("span")
+    b.open("nav", [("class", "app-menu"), ("aria-label", "Workbench menu")])
+    b.open("button", [("class", "workbench-menu-button"), ("type", "button"), ("data-menu-action", "help"), ("title", "Show keyboard shortcuts")])
+    b.element("span", [], "Help")
+    b.close("button")
+    b.close("nav")
+    b.open("div", [("class", "titlebar-tools")])
+    b.open("button", [
+        ("class", "titlebar-panel-toggle titlebar-mobile-panel"),
+        ("type", "button"),
+        ("data-sidebar-toggle", ""),
+        ("aria-controls", "explorer-sidebar"),
+        ("aria-label", "Hide Explorer sidebar"),
+        ("aria-expanded", "true"),
+        ("title", "Toggle Explorer sidebar"),
+    ])
+    b.raw_trusted(ICON_FILE_CODE)
+    b.close("button")
+    b.open("button", [
+        ("class", "cmd-btn"),
+        ("id", "palette-open"),
+        ("type", "button"),
+        ("aria-label", "Open command palette"),
+        ("aria-haspopup", "dialog"),
+        ("aria-controls", "palette"),
+    ])
+    b.raw_trusted(ICON_SEARCH)
+    b.element("span", [("class", "cmd-label")], "Search portfolio")
+    b.element("kbd", [], "Ctrl K")
+    b.close("button")
+
+    b.open("span", [("class", "clock")])
+    b.raw_trusted(ICON_CLOCK)
+    b.open("span", [("id", "clock-text")])
+    b.open("span", [("class", "clock-prefix")])
+    b.text("Bengaluru, IN • My time: ")
+    b.close("span")
+    b.open("span", [("id", "clock-time")])
+    b.text("--:--:-- --")
+    b.close("span")
+    b.close("span")
+    b.close("span")
+
+    b.open("button", [
+        ("class", "theme-toggle"),
+        ("id", "theme-toggle"),
+        ("type", "button"),
+        ("aria-label", "Switch to light theme"),
+        ("title", "Switch to light theme (VS Code Light+)"),
+        ("aria-pressed", "false"),
+    ])
+    b.raw_trusted(ICON_SUN)
+    b.raw_trusted(ICON_MOON)
+    b.close("button")
+    b.close("div")
+    b.close("header")
+}
+
+fn activity_button(mut b: html.Buffer, label: str, icon: str, target: str, active: bool) {
+    if active {
+        b.open("button", [
+            ("class", "activity-button is-active"),
+            ("type", "button"),
+            ("data-activity", label.clone()),
+            ("data-target", target.clone()),
+            ("aria-label", label.clone()),
+            ("aria-pressed", "true"),
+        ])
+    } else {
+        b.open("button", [
+            ("class", "activity-button"),
+            ("type", "button"),
+            ("data-activity", label.clone()),
+            ("data-target", target.clone()),
+            ("aria-label", label.clone()),
+            ("aria-pressed", "false"),
+        ])
+    }
+    b.raw_trusted(icon)
+    b.close("button")
+}
+
+fn render_activitybar(mut b: html.Buffer) {
+    b.open("nav", [("class", "activity-bar"), ("aria-label", "Workbench views")])
+    activity_button(mut b, "Explorer", ICON_FILE_CODE, "top", true)
+    b.close("nav")
+}
+
+// ---------------------------------------------------------------------------
+// Top tab bar
+// ---------------------------------------------------------------------------
+
+fn render_tabbar(mut b: html.Buffer) {
+    b.open("header", [("class", "tabbar")])
+    b.open("nav", [("class", "tabs"), ("aria-label", "Editor tabs")])
+
+    b.open("button", [
+        ("class", "tab is-active"),
+        ("type", "button"),
+        ("data-tab", "aditya.info"),
+        ("data-target", "top"),
+        ("aria-current", "true"),
+    ])
+    b.raw_trusted(ICON_FILE_CODE)
+    b.text("aditya.info")
+    b.close("button")
+
+    b.open("button", [
+        ("class", "tab"),
+        ("type", "button"),
+        ("data-tab", "work.done"),
+        ("data-target", "work"),
+    ])
+    b.raw_trusted(ICON_CHECK_CIRCLE)
+    b.text("work.done")
+    b.close("button")
+
+    b.open("button", [
+        ("class", "tab"),
+        ("type", "button"),
+        ("data-tab", "stack.json"),
+        ("data-target", "tech-stack"),
+    ])
+    b.raw_trusted(ICON_BRACES)
+    b.text("stack.json")
+    b.close("button")
+
+    b.close("nav")
+
+    b.element("div", [
+        ("class", "scroll-progress"),
+        ("id", "scroll-progress"),
+        ("aria-hidden", "true"),
+    ], "")
+    b.close("header")
+}
+
+// ---------------------------------------------------------------------------
+// Left sidebar (profile inspector)
+// ---------------------------------------------------------------------------
+
+fn explorer_item(mut b: html.Buffer, label: str, target: str, icon: str, active: bool) {
+    if active {
+        b.open("button", [
+            ("class", "explorer-item is-active"),
+            ("type", "button"),
+            ("data-file", label.clone()),
+            ("data-target", target.clone()),
+            ("aria-current", "page"),
+        ])
+    } else {
+        b.open("button", [
+            ("class", "explorer-item"),
+            ("type", "button"),
+            ("data-file", label.clone()),
+            ("data-target", target.clone()),
+        ])
+    }
+    b.raw_trusted(icon)
+    b.element("span", [], label)
+    b.close("button")
+}
+
+fn render_sidebar(mut b: html.Buffer) {
+    b.open("aside", [("class", "sidebar"), ("id", "explorer-sidebar"), ("aria-label", "Explorer and profile")])
+    b.open("div", [("class", "profile-head sidebar-profile-head")])
+    b.void_element("img", [
+        ("class", "avatar"),
+        ("src", PROFILE_ROUTE),
+        ("alt", "Aditya Raj"),
+        ("width", "56"),
+        ("height", "56"),
+        ("decoding", "async"),
+    ])
+    b.open("div", [])
+    b.element("p", [("class", "profile-name")], NAME)
+    b.element("p", [("class", "profile-role")], ROLE)
+    b.close("div")
+    b.close("div")
+
+    b.open("div", [("class", "explorer-panel")])
+    b.open("div", [("class", "explorer-panel-head")])
+    b.element("span", [], "EXPLORER")
+    b.close("div")
+    b.open("button", [("class", "workspace-name"), ("type", "button"), ("data-tree-toggle", "workspace"), ("aria-expanded", "true"), ("aria-controls", "explorer-files")])
+    b.element("span", [("class", "tree-caret"), ("aria-hidden", "true")], "")
+    b.text("ADITYA PORTFOLIO")
+    b.close("button")
+    b.open("nav", [("class", "explorer-tree"), ("id", "explorer-files"), ("aria-label", "Portfolio files")])
+    explorer_item(mut b, "aditya.info", "top", ICON_FILE_CODE, true)
+    explorer_item(mut b, "work.done", "work", ICON_CHECK_CIRCLE, false)
+    explorer_item(mut b, "stack.json", "tech-stack", ICON_BRACES, false)
+    explorer_item(mut b, "experience.md", "experience", ICON_BRIEFCASE, false)
+    b.open("button", [("class", "explorer-folder"), ("type", "button"), ("data-tree-toggle", "assets"), ("aria-expanded", "true"), ("aria-controls", "explorer-assets")])
+    b.element("span", [("class", "tree-caret"), ("aria-hidden", "true")], "")
+    b.raw_trusted(ICON_LAYERS)
+    b.element("span", [], "assets")
+    b.close("button")
+    b.open("div", [("class", "explorer-children"), ("id", "explorer-assets")])
+    explorer_item(mut b, "profile.jpg", "about", ICON_USER, false)
+    b.open("a", [("class", "explorer-item explorer-file-link"), ("href", CV_ROUTE), ("download", "Aditya-2026.pdf")])
+    b.raw_trusted(ICON_DOWNLOAD)
+    b.element("span", [], "Aditya-2026.pdf")
+    b.close("a")
+    b.close("div")
+    b.close("nav")
+
+    b.close("div")
+
+    b.open("details", [("class", "profile-details"), ("open", "open")])
+    b.element("summary", [("class", "profile-summary")], "PROFILE")
+
+    b.element("p", [("class", "sidebar-bio")], SIDEBAR_BIO)
+
+    b.open("ul", [("class", "meta-list")])
+    meta_text(mut b, ICON_BRIEFCASE, COMPANY)
+    meta_text(mut b, ICON_PIN, LOCATION_LONG)
+    meta_text(mut b, ICON_GRAD, "B.Tech CSE • Rank 1 at SRM")
+
+    b.open("li", [("class", "meta-item")])
+    meta_icon(mut b, ICON_MAIL)
+    b.open("a", [("class", "meta-text"), ("href", "mailto:${EMAIL}")])
+    b.text(EMAIL)
+    b.close("a")
+    b.open("button", [
+        ("class", "copy-mini"),
+        ("type", "button"),
+        ("data-copy-email", EMAIL),
+        ("aria-label", "Copy email address"),
+        ("title", "Copy email"),
+    ])
+    b.raw_trusted(ICON_COPY)
+    b.close("button")
+    b.close("li")
+
+    b.open("li", [("class", "meta-item")])
+    meta_icon(mut b, ICON_PHONE)
+    b.open("a", [("class", "meta-text"), ("href", PHONE_HREF)])
+    b.text(PHONE_DISPLAY)
+    b.close("a")
+    b.close("li")
+    b.close("ul")
+
+    b.open("a", [
+        ("class", "split-btn"),
+        ("href", CV_ROUTE),
+        ("download", "Aditya-2026.pdf"),
+        ("aria-label", "Download CV (PDF)"),
+    ])
+    b.element("span", [("class", "split-label")], "Download CV")
+    b.open("span", [("class", "split-icon"), ("aria-hidden", "true")])
+    b.raw_trusted(ICON_DOWNLOAD)
+    b.close("span")
+    b.close("a")
+
+    b.open("div", [("class", "sidebar-touch")])
+    b.element("p", [("class", "touch-label")], "Get in.touch")
+    b.open("div", [("class", "touch-actions")])
+
+    b.open("a", [("class", "btn btn-solid btn-sm"), ("href", "mailto:${EMAIL}")])
+    b.raw_trusted(ICON_MAIL)
+    b.text("Email me")
+    b.close("a")
+
+    b.open("a", [
+        ("class", "btn btn-outline btn-sm"),
+        ("href", GITHUB_URL),
+        ("target", "_blank"),
+        ("rel", "noopener noreferrer"),
+    ])
+    b.raw_trusted(ICON_GITHUB)
+    b.text("GitHub")
+    b.close("a")
+
+    b.close("div")
+    b.close("div")
+
+    b.close("details")
+    b.close("aside")
+}
+
+// ---------------------------------------------------------------------------
+// Mobile jump pills + right index (shared spy ids)
+// ---------------------------------------------------------------------------
+
+fn spy_pill(mut b: html.Buffer, id: str, label: str) {
+    b.open("a", [
+        ("class", "jump-link"),
+        ("href", "#${id}"),
+        ("data-spy", id.clone()),
+    ])
+    b.text(label)
+    b.close("a")
+}
+
+fn spy_link(mut b: html.Buffer, id: str, label: str) {
+    b.open("a", [
+        ("class", "index-link"),
+        ("href", "#${id}"),
+        ("data-spy", id.clone()),
+    ])
+    b.text(label)
+    b.close("a")
+}
+
+fn render_mobile_jump(mut b: html.Buffer) {
+    b.open("nav", [("class", "mobile-jump"), ("aria-label", "Jump to section")])
+    spy_pill(mut b, "work", "Work")
+    spy_pill(mut b, "about", "About me")
+    spy_pill(mut b, "experience", "Experience")
+    spy_pill(mut b, "what-i-do", "What I do")
+    spy_pill(mut b, "tech-stack", "Tech stack")
+    spy_pill(mut b, "awards", "Awards")
+    spy_pill(mut b, "contact", "Contact me")
+    b.close("nav")
+}
+
+fn render_breadcrumbs(mut b: html.Buffer) {
+    b.open("nav", [("class", "editor-breadcrumbs"), ("aria-label", "Editor breadcrumbs")])
+    b.open("button", [("class", "breadcrumb-root"), ("type", "button"), ("data-target", "top")])
+    b.text("aditya-portfolio")
+    b.close("button")
+    b.element("span", [("class", "breadcrumb-sep"), ("aria-hidden", "true")], "›")
+    b.element("span", [("id", "active-breadcrumb"), ("aria-current", "page")], "aditya.info")
+    b.open("button", [
+        ("class", "breadcrumb-panel-toggle"),
+        ("type", "button"),
+        ("data-index-toggle", ""),
+        ("aria-controls", "right-panel"),
+        ("aria-label", "Show Outline panel"),
+        ("aria-expanded", "false"),
+        ("aria-pressed", "false"),
+        ("title", "Show Outline panel"),
+    ])
+    b.raw_trusted(ICON_PANEL_TRIANGLE)
+    b.close("button")
+    b.close("nav")
+}
+
+fn render_index(mut b: html.Buffer) {
+    b.open("aside", [("class", "index"), ("id", "right-panel"), ("aria-hidden", "true"), ("aria-label", "Outline panel")])
+    b.open("div", [("class", "index-head")])
+    b.element("span", [], "OUTLINE")
+    b.close("div")
+    b.open("nav", [("class", "index-list"), ("aria-label", "Section outline")])
+    spy_link(mut b, "work", "Work")
+    spy_link(mut b, "about", "About me")
+    spy_link(mut b, "experience", "Experience")
+    spy_link(mut b, "what-i-do", "What I do")
+    spy_link(mut b, "tech-stack", "Tech stack")
+    spy_link(mut b, "awards", "Awards")
+    spy_link(mut b, "contact", "Contact me")
+    b.close("nav")
+
+    b.close("aside")
+}
+
+// ---------------------------------------------------------------------------
+// Bottom status bar
+// ---------------------------------------------------------------------------
+
+fn render_statusbar(mut b: html.Buffer) {
+    b.open("footer", [("class", "statusbar")])
+
+    b.open("div", [("class", "status-left")])
+    b.open("span", [("class", "status-item status-branch")])
+    b.raw_trusted(ICON_BRANCH)
+    b.text("main*")
+    b.close("span")
+    b.element("span", [("class", "status-sep status-opt"), ("aria-hidden", "true")], "•")
+    b.element("span", [("class", "status-item status-opt")], "UTF-8")
+    b.element("span", [("class", "status-sep status-opt"), ("aria-hidden", "true")], "•")
+    b.element("span", [("class", "status-item status-opt")], "Blood")
+    b.element("span", [("class", "status-sep status-opt"), ("aria-hidden", "true")], "•")
+    b.close("div")
+
+    b.open("div", [("class", "status-right")])
+    let ss = socials()
+    for i in 0..ss.len() {
+        b.open("a", [
+            ("class", "status-link"),
+            ("href", ss[i].url.clone()),
+            ("target", "_blank"),
+            ("rel", "noopener noreferrer"),
+            ("aria-label", "${ss[i].label} (opens in a new tab)"),
+        ])
+        b.raw_trusted(social_icon(ss[i].label))
+        b.close("a")
+    }
+    b.close("div")
+
+    b.close("footer")
+}
+
+// ---------------------------------------------------------------------------
+// Shared display heading: white first half, muted second half
+// ---------------------------------------------------------------------------
+
+fn display_heading(mut b: html.Buffer, id: str, cls: str, first: str, second: str) {
+    b.open("h2", [
+        ("class", cls.clone()),
+        ("id", id.clone()),
+        ("data-reveal", ""),
+        ("data-reveal-delay", "60"),
+    ])
+    b.text(first)
+    b.raw_trusted("<br>")
+    b.open("span", [("class", "muted")])
+    b.text(second)
+    b.close("span")
+    b.close("h2")
+}
+
+// ---------------------------------------------------------------------------
+// Hero
+// ---------------------------------------------------------------------------
+
+fn render_hero(mut b: html.Buffer) {
+    b.open("section", [("class", "hero"), ("id", "hero"), ("aria-labelledby", "hero-title")])
+    b.element("p", [("class", "code-comment"), ("data-reveal", "")], "<!-- Hero section -->")
+
+    b.open("h1", [
+        ("class", "display hero-title"),
+        ("id", "hero-title"),
+        ("data-reveal", ""),
+        ("data-reveal-delay", "70"),
+    ])
+    b.open("span", [("class", "hero-line")])
+    b.text("Full-Stack")
+    b.close("span")
+    b.raw_trusted("<br>")
+    b.open("span", [("class", "muted hero-line hero-line-secondary")])
+    b.text("Software Engineer")
+    b.close("span")
+    b.close("h1")
+
+    b.element("p", [
+        ("class", "hero-sub"),
+        ("data-reveal", ""),
+        ("data-reveal-delay", "150"),
+    ], HERO_SUBTITLE)
+
+    b.open("div", [
+        ("class", "hero-actions"),
+        ("data-reveal", ""),
+        ("data-reveal-delay", "230"),
+    ])
+    b.open("a", [("class", "btn btn-solid"), ("href", "#work")])
+    b.text("View featured work")
+    b.raw_trusted(ICON_ARROW_RIGHT)
+    b.close("a")
+    b.open("a", [("class", "btn btn-outline hero-cta"), ("href", "#contact"), ("aria-label", "Get in touch")])
+    b.raw_trusted(HERO_CTA_LABEL)
+    b.close("a")
+    b.close("div")
+
+    b.open("a", [
+        ("class", "hero-cat"),
+        ("href", GITHUB_URL),
+        ("target", "_blank"),
+        ("rel", "noopener noreferrer"),
+        ("aria-label", "GitHub profile (opens in a new tab)"),
+        ("title", "GitHub"),
+    ])
+    b.element("span", [("class", "hero-github-gif"), ("aria-hidden", "true")], "")
+    b.close("a")
+
+    b.close("section")
+}
+
+// ---------------------------------------------------------------------------
+// Featured work — wireframe previews
+// ---------------------------------------------------------------------------
+
+fn mock_bar(mut b: html.Buffer, url: str) {
+    b.open("div", [("class", "mock-bar")])
+    b.element("span", [("class", "mock-dot")], "")
+    b.element("span", [("class", "mock-dot")], "")
+    b.element("span", [("class", "mock-dot")], "")
+    b.element("span", [("class", "mock-url")], url)
+    b.close("div")
+}
+
+fn mock_line(mut b: html.Buffer, cls: str) {
+    b.element("span", [("class", "mock-line ${cls}")], "")
+}
+
+fn mock_devtrack(mut b: html.Buffer) {
+    b.open("div", [("class", "mock mock-dash"), ("aria-hidden", "true")])
+    mock_bar(mut b, "devtrack.app/dashboard")
+    b.open("div", [("class", "mock-body")])
+
+    b.open("div", [("class", "mock-side")])
+    mock_line(mut b, "tall w60")
+    mock_line(mut b, "w80")
+    mock_line(mut b, "w70")
+    mock_line(mut b, "w50")
+    mock_line(mut b, "w40")
+    b.close("div")
+
+    b.open("div", [("class", "mock-main")])
+    b.open("div", [("class", "mock-row3")])
+    b.element("span", [("class", "mock-tile")], "")
+    b.element("span", [("class", "mock-tile")], "")
+    b.element("span", [("class", "mock-tile")], "")
+    b.close("div")
+    b.open("div", [("class", "mock-progress")])
+    b.element("span", [("class", "mock-progress-fill")], "")
+    b.close("div")
+    b.open("div", [("class", "mock-row2")])
+    b.element("span", [("class", "mock-block")], "")
+    b.element("span", [("class", "mock-block")], "")
+    b.close("div")
+    b.close("div")
+
+    b.close("div")
+    b.close("div")
+}
+
+fn mock_wanderlust(mut b: html.Buffer) {
+    b.open("div", [("class", "mock mock-stays"), ("aria-hidden", "true")])
+    mock_bar(mut b, "wanderlust.app/stays")
+    b.open("div", [("class", "mock-body mock-stays")])
+
+    b.open("div", [("class", "mock-search")])
+    b.element("span", [("class", "mock-pill")], "")
+    mock_line(mut b, "w30")
+    b.close("div")
+
+    b.open("div", [("class", "mock-row3 mock-stay-row")])
+    for i in 0..3u64 {
+        b.open("div", [("class", "mock-stay")])
+        b.element("span", [("class", "mock-photo")], "")
+        mock_line(mut b, "w80")
+        mock_line(mut b, "w50")
+        b.close("div")
+    }
+    b.close("div")
+
+    b.close("div")
+    b.close("div")
+}
+
+fn mock_omnifood(mut b: html.Buffer) {
+    b.open("div", [("class", "mock mock-food"), ("aria-hidden", "true")])
+    mock_bar(mut b, "omnifood.dev")
+    b.open("div", [("class", "mock-body mock-food")])
+
+    b.open("div", [("class", "mock-hero-copy")])
+    b.element("span", [("class", "mock-pill")], "")
+    mock_line(mut b, "tall w80")
+    mock_line(mut b, "tall w60")
+    mock_line(mut b, "w90")
+    mock_line(mut b, "w50")
+    b.close("div")
+
+    b.open("div", [("class", "mock-row3")])
+    b.element("span", [("class", "mock-meal")], "")
+    b.element("span", [("class", "mock-meal")], "")
+    b.element("span", [("class", "mock-meal")], "")
+    b.close("div")
+
+    b.close("div")
+    b.close("div")
+}
+
+fn mock_term_line(mut b: html.Buffer, prompt: bool, text: str) {
+    b.open("span", [("class", "mock-term-line")])
+    if prompt {
+        b.open("i", [])
+        b.text("$")
+        b.close("i")
+        b.text(" ${text}")
+    } else {
+        b.open("span", [("class", "muted")])
+        b.text(text)
+        b.close("span")
+    }
+    b.close("span")
+}
+
+fn mock_github(mut b: html.Buffer) {
+    b.open("div", [("class", "mock mock-terminal"), ("aria-hidden", "true")])
+    mock_bar(mut b, "adityadivine — zsh")
+    b.open("div", [("class", "mock-body mock-term")])
+    mock_term_line(mut b, true, "whoami")
+    mock_term_line(mut b, false, "aditya raj · full-stack engineer")
+    mock_term_line(mut b, true, "gh repo list adityadivine")
+    mock_term_line(mut b, false, "DevTrack  WanderLust  Omnifood  ...")
+    mock_term_line(mut b, true, "open github.com/adityadivine")
+    b.close("div")
+    b.close("div")
+}
+
+fn render_mock(mut b: html.Buffer, kind: str) {
+    if kind == "devtrack" {
+        mock_devtrack(mut b)
+    } else if kind == "wanderlust" {
+        mock_wanderlust(mut b)
+    } else if kind == "omnifood" {
+        mock_omnifood(mut b)
+    } else {
+        mock_github(mut b)
+    }
+}
+
+fn project_categories(p: Project) -> str {
+    if p.preview == "devtrack" || p.preview == "wanderlust" {
+        "frontend backend data"
+    } else if p.preview == "omnifood" {
+        "frontend"
+    } else {
+        "community"
+    }
+}
+
+fn work_card(mut b: html.Buffer, p: Project, direction: str) {
+    b.open("article", [
+        ("class", "work-card"),
+        ("data-categories", project_categories(p)),
+        ("data-reveal-direction", direction.clone()),
+        ("data-reveal", ""),
+    ])
+
+    b.open("div", [("class", "work-card-top")])
+    b.element("span", [("class", "work-title")], p.name)
+    b.open("a", [
+        ("class", "work-arrow"),
+        ("href", p.url.clone()),
+        ("target", "_blank"),
+        ("rel", "noopener noreferrer"),
+        ("aria-label", "${p.name} on GitHub (opens in a new tab)"),
+    ])
+    b.raw_trusted(ICON_ARROW_UP_RIGHT)
+    b.close("a")
+    b.close("div")
+
+    b.open("div", [("class", "work-preview")])
+    render_mock(mut b, p.preview)
+    b.close("div")
+
+    b.open("div", [("class", "work-body")])
+    b.element("p", [("class", "work-tagline")], p.tagline)
+    b.element("p", [("class", "work-desc")], p.description)
+    if p.stack.len() > 0 {
+        b.open("ul", [("class", "stack-pills"), ("aria-label", "Tech stack")])
+        for i in 0..p.stack.len() {
+            b.element("li", [], p.stack[i])
+        }
+        b.close("ul")
+    }
+    b.open("button", [
+        ("class", "project-details-open"),
+        ("type", "button"),
+        ("data-project-open", p.preview.clone()),
+        ("aria-label", "View ${p.name} project details"),
+    ])
+    b.text("View project details")
+    b.raw_trusted(ICON_ARROW_RIGHT)
+    b.close("button")
+    b.close("div")
+
+    b.close("article")
+}
+
+fn filter_chip(mut b: html.Buffer, kind: str, label: str, active: bool) {
+    if active {
+        b.open("button", [("class", "filter-chip is-active"), ("type", "button"), ("data-project-filter", kind.clone()), ("aria-pressed", "true")])
+    } else {
+        b.open("button", [("class", "filter-chip"), ("type", "button"), ("data-project-filter", kind.clone()), ("aria-pressed", "false")])
+    }
+    b.text(label)
+    b.close("button")
+}
+
+fn render_work(mut b: html.Buffer) {
+    b.open("section", [("class", "section work"), ("id", "work"), ("aria-labelledby", "work-title")])
+
+    b.open("div", [("class", "section-head")])
+    b.open("div", [])
+    b.element("p", [("class", "code-comment"), ("data-reveal", "")], "//// Featured work")
+    display_heading(mut b, "work-title", "display", "Featured", "Work")
+    b.close("div")
+
+    b.open("div", [
+        ("class", "work-toggle"),
+        ("role", "group"),
+        ("aria-label", "Project layout"),
+        ("data-reveal", ""),
+        ("data-reveal-delay", "120"),
+    ])
+    b.open("button", [
+        ("class", "toggle-btn is-active"),
+        ("type", "button"),
+        ("data-layout", "grid"),
+        ("aria-pressed", "true"),
+        ("aria-label", "Grid view"),
+        ("title", "Grid view"),
+    ])
+    b.raw_trusted(ICON_GRID)
+    b.close("button")
+    b.open("button", [
+        ("class", "toggle-btn"),
+        ("type", "button"),
+        ("data-layout", "list"),
+        ("aria-pressed", "false"),
+        ("aria-label", "List view"),
+        ("title", "List view"),
+    ])
+    b.raw_trusted(ICON_LIST)
+    b.close("button")
+    b.close("div")
+    b.close("div")
+
+    b.open("div", [
+        ("class", "project-filters"),
+        ("role", "group"),
+        ("aria-label", "Filter projects by area"),
+    ])
+    filter_chip(mut b, "all", "All", true)
+    filter_chip(mut b, "frontend", "Frontend", false)
+    filter_chip(mut b, "backend", "Backend", false)
+    filter_chip(mut b, "data", "Data", false)
+    filter_chip(mut b, "devops", "DevOps", false)
+    b.close("div")
+    b.element("p", [("class", "filter-status"), ("id", "project-filter-status"), ("role", "status"), ("aria-live", "polite")], "Showing all featured projects")
+
+    let items = projects()
+    b.open("div", [
+        ("class", "work-grid"),
+        ("id", "work-grid"),
+        ("data-reveal-stagger", "90"),
+    ])
+    for i in 0..items.len() {
+        if i % 2 == 0 {
+            work_card(mut b, items[i], "left")
+        } else {
+            work_card(mut b, items[i], "right")
+        }
+    }
+    b.close("div")
+
+    b.open("dialog", [("class", "project-dialog"), ("id", "project-dialog"), ("aria-labelledby", "project-dialog-title")])
+    b.open("div", [("class", "project-dialog-head")])
+    b.open("div", [])
+    b.element("p", [("class", "code-comment")], "// Project details")
+    b.element("h2", [("class", "project-dialog-title"), ("id", "project-dialog-title")], "Project")
+    b.close("div")
+    b.open("button", [("class", "project-dialog-close"), ("type", "button"), ("data-project-close", ""), ("aria-label", "Close project details")])
+    b.text("x")
+    b.close("button")
+    b.close("div")
+    b.element("p", [("class", "project-dialog-tagline"), ("id", "project-dialog-tagline")], "")
+    b.element("p", [("class", "project-dialog-description"), ("id", "project-dialog-description")], "")
+    b.element("h3", [("class", "project-dialog-label")], "Technology stack")
+    b.open("ul", [("class", "stack-pills"), ("id", "project-dialog-stack"), ("aria-label", "Project technology stack")])
+    b.close("ul")
+    b.open("a", [("class", "btn btn-solid project-dialog-link"), ("id", "project-dialog-link"), ("href", GITHUB_URL), ("target", "_blank"), ("rel", "noopener noreferrer")])
+    b.text("Open repository")
+    b.raw_trusted(ICON_ARROW_UP_RIGHT)
+    b.close("a")
+    b.close("dialog")
+
+    b.open("div", [
+        ("class", "work-foot"),
+        ("data-reveal", ""),
+        ("data-reveal-delay", "180"),
+    ])
+    b.element("p", [("class", "work-foot-note")], "//// Explore the full collection of my engineering work.")
+    b.open("a", [
+        ("class", "btn btn-solid"),
+        ("href", GITHUB_URL),
+        ("target", "_blank"),
+        ("rel", "noopener noreferrer"),
+    ])
+    b.text("View all on GitHub")
+    b.raw_trusted(ICON_ARROW_UP_RIGHT)
+    b.close("a")
+    b.close("div")
+
+    b.close("section")
+}
+
+// ---------------------------------------------------------------------------
+// Watermark dividers
+// ---------------------------------------------------------------------------
+
+const HATCH: str = "//// //// //// //// //// //// //// //// //// //// //// //// //// //// //// //// //// //// //// //// //// //// //// //// //// //// //// //// //// ////"
+
+fn render_watermark(mut b: html.Buffer, text: str, hatch_first: bool, centered: bool) {
+    if centered {
+        b.open("div", [("class", "watermark watermark-centered"), ("aria-hidden", "true")])
+    } else {
+        b.open("div", [("class", "watermark"), ("aria-hidden", "true")])
+    }
+    if hatch_first {
+        b.element("p", [("class", "watermark-hatch")], HATCH)
+        b.element("p", [("class", "watermark-text")], text)
+    } else {
+        b.element("p", [("class", "watermark-text")], text)
+        b.element("p", [("class", "watermark-hatch")], HATCH)
+    }
+    b.close("div")
+}
+
+// ---------------------------------------------------------------------------
+// About
+// ---------------------------------------------------------------------------
+
+fn follow_button(mut b: html.Buffer, url: str, label: str, icon: str) {
+    b.open("a", [
+        ("class", "icon-btn"),
+        ("href", url.clone()),
+        ("target", "_blank"),
+        ("rel", "noopener noreferrer"),
+        ("aria-label", "${label} (opens in a new tab)"),
+        ("title", label.clone()),
+    ])
+    b.raw_trusted(icon)
+    b.close("a")
+}
+
+fn social_icon(label: str) -> str {
+    if label == "GitHub" {
+        ICON_GITHUB.clone()
+    } else if label == "LinkedIn" {
+        ICON_LINKEDIN.clone()
+    } else {
+        ICON_CODE.clone()
+    }
+}
+
+fn render_about(mut b: html.Buffer) {
+    b.open("section", [("class", "section about"), ("id", "about"), ("aria-labelledby", "about-title")])
+    b.element("p", [("class", "code-comment"), ("data-reveal", "")], "<!-- About me section -->")
+    display_heading(mut b, "about-title", "display", "Inside My", "Engineering Core")
+
+    b.open("div", [("class", "about-grid")])
+
+    b.open("div", [
+        ("class", "about-copy"),
+        ("data-reveal", ""),
+        ("data-reveal-delay", "100"),
+    ])
+    b.open("p", [])
+    b.text("I'm a ")
+    b.element("strong", [], "Full-Stack Software Engineer")
+    b.text(" at ")
+    b.element("strong", [("class", "hl")], "Commonwealth Bank")
+    b.text(" working within Risk and Finance Technology as part of the Capital and Provisioning Modelling crew.")
+    b.close("p")
+    b.open("p", [])
+    b.text("I graduated with a B.Tech in CSE (Specialization in Cybersecurity) from SRM Institute of Science and Technology as the University Rank 1 with a 9.965 CGPA, and previously led CH")
+    b.element("span", [("class", "chipset-i")], "i")
+    b.text("PSET, SRM RMP's oldest 100+ member technical club.")
+    b.close("p")
+    b.close("div")
+
+    b.open("aside", [
+        ("class", "role-snapshot"),
+        ("aria-label", "Verified professional role summary"),
+        ("data-reveal", ""),
+        ("data-reveal-delay", "140"),
+    ])
+    b.open("div", [("class", "role-snapshot-body")])
+    b.element("p", [("class", "role-snapshot-label")], "// Verified role snapshot")
+    b.element("h3", [("class", "role-snapshot-title")], "Commonwealth Bank")
+    b.element("p", [("class", "role-snapshot-copy")], "Graduate Software Engineer in Risk & Finance Technology, working with the Capital and Provisioning Modelling crew.")
+    b.element("p", [("class", "role-snapshot-copy")], "Launchpad '26 Hackathon winner.")
+    b.close("div")
+    b.open("figure", [("class", "portrait-frame")])
+    b.void_element("img", [
+        ("src", PROFILE_ROUTE),
+        ("alt", "Portrait of Aditya Raj"),
+        ("width", "640"),
+        ("height", "800"),
+        ("loading", "lazy"),
+        ("decoding", "async"),
+    ])
+    b.close("figure")
+    b.close("aside")
+
+    b.open("div", [("class", "about-side")])
+    b.open("div", [
+        ("class", "follow-row"),
+        ("data-reveal", ""),
+        ("data-reveal-delay", "220"),
+    ])
+    b.element("span", [("class", "follow-label")], "Follow me:")
+    let ss = socials()
+    for i in 0..ss.len() {
+        follow_button(mut b, ss[i].url, ss[i].label, social_icon(ss[i].label))
+    }
+    b.close("div")
+
+    b.open("a", [
+        ("class", "split-btn"),
+        ("href", CV_ROUTE),
+        ("download", "Aditya-2026.pdf"),
+        ("aria-label", "Download CV (PDF)"),
+        ("data-reveal", ""),
+        ("data-reveal-delay", "280"),
+    ])
+    b.element("span", [("class", "split-label")], "Download CV")
+    b.open("span", [("class", "split-icon"), ("aria-hidden", "true")])
+    b.raw_trusted(ICON_DOWNLOAD)
+    b.close("span")
+    b.close("a")
+    b.close("div")
+
+    b.close("div")
+    b.close("section")
+}
+
+// ---------------------------------------------------------------------------
+// Experience & education
+// ---------------------------------------------------------------------------
+
+fn experience_row(mut b: html.Buffer, row: TimelineEntry) {
+    b.open("div", [("class", "xp-row"), ("data-reveal", "")])
+    b.element("span", [("class", "xp-period")], row.period)
+    b.open("div", [("class", "xp-main")])
+    b.element("h3", [("class", "xp-title")], row.title)
+    b.open("p", [("class", "xp-org")])
+    if row.org.contains("CHIPSET") {
+        b.text("CH")
+        b.element("span", [("class", "chipset-i")], "i")
+        b.text("PSET (SRM RMP's Oldest Technical Club)")
+    } else {
+        b.text(row.org)
+    }
+    b.close("p")
+    if row.detail.len() > 0 {
+        b.element("p", [("class", "xp-detail")], row.detail)
+    }
+    b.close("div")
+    b.close("div")
+}
+
+fn render_experience(mut b: html.Buffer) {
+    b.open("section", [("class", "section experience"), ("id", "experience"), ("aria-labelledby", "experience-title")])
+    b.element("p", [("class", "code-comment"), ("data-reveal", "")], "// Experience & Education")
+    display_heading(mut b, "experience-title", "display", "Experience &", "Education")
+
+    b.open("div", [("class", "timeline-toggle"), ("role", "group"), ("aria-label", "Experience layout")])
+    b.open("button", [("class", "filter-chip is-active"), ("type", "button"), ("data-xp-view", "list"), ("aria-pressed", "true")])
+    b.text("List")
+    b.close("button")
+    b.open("button", [("class", "filter-chip"), ("type", "button"), ("data-xp-view", "timeline"), ("aria-pressed", "false")])
+    b.text("Timeline")
+    b.close("button")
+    b.close("div")
+
+    let rows = experience()
+    b.open("div", [("class", "xp-list"), ("data-reveal-stagger", "70")])
+    for i in 0..rows.len() {
+        experience_row(mut b, rows[i])
+    }
+    b.close("div")
+
+    b.close("section")
+}
+
+// ---------------------------------------------------------------------------
+// What I do
+// ---------------------------------------------------------------------------
+
+fn capability_row(mut b: html.Buffer, c: Capability) {
+    b.open("div", [("class", "cap"), ("data-reveal", "")])
+    b.element("span", [("class", "cap-num")], c.number)
+    b.open("div", [("class", "cap-main")])
+    b.element("h3", [("class", "cap-title")], c.title)
+    b.open("ul", [("class", "cap-points")])
+    for i in 0..c.points.len() {
+        b.element("li", [], c.points[i])
+    }
+    b.close("ul")
+    b.close("div")
+    b.close("div")
+}
+
+fn render_capabilities(mut b: html.Buffer) {
+    b.open("section", [("class", "section capabilities"), ("id", "what-i-do"), ("aria-labelledby", "what-i-do-title")])
+    b.element("p", [("class", "code-comment"), ("data-reveal", "")], "// What I do")
+    display_heading(mut b, "what-i-do-title", "display", "What I", "Do")
+
+    let caps = capabilities()
+    b.open("div", [("class", "cap-list"), ("data-reveal-stagger", "80")])
+    for i in 0..caps.len() {
+        capability_row(mut b, caps[i])
+    }
+    b.close("div")
+
+    b.close("section")
+}
+
+// ---------------------------------------------------------------------------
+// Tech stack (22 tiles)
+// ---------------------------------------------------------------------------
+
+fn tech_mark(mut b: html.Buffer, t: Tech) {
+    if t.glyph.len() > 0 {
+        b.open("span", [("class", "tech-glyph")])
+        b.text(t.glyph)
+        b.close("span")
+    } else if t.icon == "react" {
+        b.raw_trusted(tech_svg(r###"<circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/>"###))
+    } else if t.icon == "tailwind" {
+        b.raw_trusted(tech_svg(r###"<path d="M3 10.5c2.6-3.2 5.2-3.2 7.8 0s5.2 3.2 7.8 0c.8-.9 1.6-1.5 2.4-1.7"/><path d="M3 16.5c2.6-3.2 5.2-3.2 7.8 0s5.2 3.2 7.8 0c.8-.9 1.6-1.5 2.4-1.7"/>"###))
+    } else if t.icon == "node" {
+        b.raw_trusted(tech_svg(r###"<path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M9 15.5v-7l6 7v-7"/>"###))
+    } else if t.icon == "postgres" {
+        b.raw_trusted(tech_svg(r###"<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/>"###))
+    } else if t.icon == "mongo" {
+        b.raw_trusted(tech_svg(r###"<path d="M12 2c-4.5 4-5 9.5 0 17 5-7.5 4.5-13 0-17z"/><path d="M12 19v3"/>"###))
+    } else if t.icon == "prisma" {
+        b.raw_trusted(tech_svg(r###"<path d="M12 2 21 8l-4 13H8L3 11z"/><path d="M12 2 7 17"/><path d="M7 17h10"/>"###))
+    } else if t.icon == "drizzle" {
+        b.raw_trusted(tech_svg(r###"<path d="M8 5h11l-4 6h4L9 20"/><path d="M5 9h3"/><path d="M4 14h3"/>"###))
+    } else if t.icon == "docker" {
+        b.raw_trusted(tech_svg(r###"<rect x="3" y="11" width="4" height="4" rx=".5"/><rect x="8" y="11" width="4" height="4" rx=".5"/><rect x="13" y="11" width="4" height="4" rx=".5"/><rect x="8" y="6" width="4" height="4" rx=".5"/><path d="M2 16.5c2 2.5 6 3.5 10 3.5 5 0 8-2.5 9-5.5 1.2 0 2.2-.8 3-1.5h-4.5"/>"###))
+    } else if t.icon == "kubernetes" {
+        b.raw_trusted(tech_svg(r###"<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3v6.6"/><path d="m5.2 6.8 4.1 3.3"/><path d="m18.8 6.8-4.1 3.3"/><path d="m3.6 14.8 4.9-1.5"/><path d="m20.4 14.8-4.9-1.5"/><path d="m9 20.2 1.8-4.4"/><path d="m15 20.2-1.8-4.4"/>"###))
+    } else if t.icon == "actions" {
+        b.raw_trusted(tech_svg(r###"<circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/>"###))
+    } else if t.icon == "git" {
+        b.raw_trusted(tech_svg(r###"<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7"/><path d="M18 10.5c0 4-5 3.5-9.5 5.5"/>"###))
+    } else if t.icon == "shield" {
+        b.raw_trusted(tech_svg(r###"<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>"###))
+    } else if t.icon == "chip" {
+        b.raw_trusted(tech_svg(r###"<rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>"###))
+    } else {
+        b.raw_trusted(tech_svg(r###"<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>"###))
+    }
+}
+
+fn tech_tile(mut b: html.Buffer, t: Tech) {
+    let group: str = if t.category == "FE" {
+        "frontend"
+    } else if t.category == "BE" || t.category == "ORM" || t.category == "Auth" {
+        "backend"
+    } else if t.category == "DB" {
+        "data"
+    } else if t.category == "DevOps" {
+        "devops"
+    } else {
+        "other"
+    }
+    b.open("li", [
+        ("class", "tech-tile"),
+        ("data-cat", t.category.clone()),
+        ("data-group", group),
+        ("title", "${t.name} · ${t.category}"),
+        ("data-reveal", ""),
+    ])
+    b.element("span", [("class", "tech-name")], t.name)
+    b.open("span", [("class", "tech-mark")])
+    tech_mark(mut b, t)
+    b.close("span")
+    b.element("span", [("class", "tech-cat")], t.category)
+    b.close("li")
+}
+
+fn tech_filter(mut b: html.Buffer, group: str, label: str, active: bool) {
+    if active {
+        b.open("button", [("class", "filter-chip is-active"), ("type", "button"), ("data-tech-filter", group.clone()), ("aria-pressed", "true")])
+    } else {
+        b.open("button", [("class", "filter-chip"), ("type", "button"), ("data-tech-filter", group.clone()), ("aria-pressed", "false")])
+    }
+    b.text(label)
+    b.close("button")
+}
+
+fn render_tech_stack(mut b: html.Buffer) {
+    b.open("section", [("class", "section tech-stack"), ("id", "tech-stack"), ("aria-labelledby", "tech-stack-title")])
+    b.element("p", [("class", "code-comment"), ("data-reveal", "")], "// My tech stack")
+    display_heading(mut b, "tech-stack-title", "display", "Tech", "Stack")
+
+    b.open("div", [("class", "tech-filters"), ("role", "group"), ("aria-label", "Filter technologies")])
+    tech_filter(mut b, "all", "All", true)
+    tech_filter(mut b, "frontend", "Frontend", false)
+    tech_filter(mut b, "backend", "Backend", false)
+    tech_filter(mut b, "data", "Data", false)
+    tech_filter(mut b, "devops", "DevOps", false)
+    tech_filter(mut b, "other", "Other", false)
+    b.close("div")
+
+    let items = tech_stack()
+    b.open("ul", [
+        ("class", "tech-grid"),
+        ("aria-label", "Tools and technologies"),
+        ("data-reveal-stagger", "35"),
+    ])
+    for i in 0..items.len() {
+        tech_tile(mut b, items[i])
+    }
+    b.close("ul")
+
+    b.close("section")
+}
+
+// ---------------------------------------------------------------------------
+// Achievements & certifications
+// ---------------------------------------------------------------------------
+
+fn recognition_list(mut b: html.Buffer, label: str, count_label: str, items: Vec<Recognition>) {
+    b.open("div", [("class", "recog-col"), ("data-reveal", "")])
+    b.open("p", [("class", "recog-head")])
+    b.element("span", [], label)
+    b.element("span", [("class", "recog-count")], count_label)
+    b.close("p")
+    for i in 0..items.len() {
+        b.open("div", [("class", "recog-item")])
+        b.element("span", [("class", "recog-num")], "0${i + 1}")
+        b.open("div", [])
+        b.element("h3", [("class", "recog-title")], items[i].title)
+        b.element("p", [("class", "recog-detail")], items[i].detail)
+        b.close("div")
+        b.close("div")
+    }
+    b.close("div")
+}
+
+fn render_awards(mut b: html.Buffer) {
+    b.open("section", [("class", "section awards"), ("id", "awards"), ("aria-labelledby", "awards-title")])
+    b.element("p", [("class", "code-comment"), ("data-reveal", "")], "// Achievements & Awards")
+    display_heading(mut b, "awards-title", "display", "Achievements &", "Certifications")
+
+    let aw = awards()
+    let certs = certifications()
+    b.open("div", [("class", "awards-grid"), ("data-reveal-stagger", "90")])
+    recognition_list(mut b, "Honors & Awards", "0${aw.len()}", aw)
+    recognition_list(mut b, "Certifications", "0${certs.len()}", certs)
+    b.close("div")
+
+    b.close("section")
+}
+
+// ---------------------------------------------------------------------------
+// Contact
+// ---------------------------------------------------------------------------
+
+fn contact_link(mut b: html.Buffer, href: str, text: str, icon: str, external: bool) {
+    if external {
+        b.open("a", [
+            ("href", href.clone()),
+            ("target", "_blank"),
+            ("rel", "noopener noreferrer"),
+        ])
+    } else {
+        b.open("a", [("href", href.clone())])
+    }
+    b.raw_trusted(icon)
+    b.open("span", [])
+    b.text(text)
+    b.close("span")
+    b.raw_trusted(ICON_ARROW_UP_RIGHT)
+    b.close("a")
+}
+
+fn form_field(mut b: html.Buffer, id: str, label: str, kind: str, placeholder: str, autocomplete: str, required: bool) {
+    b.open("div", [("class", "field")])
+    b.open("label", [("for", id.clone())])
+    b.text(label)
+    b.close("label")
+    if kind == "textarea" {
+        if required {
+            b.open("textarea", [
+                ("id", id.clone()),
+                ("name", id.clone()),
+                ("rows", "4"),
+                ("placeholder", placeholder.clone()),
+                ("required", "required"),
+            ])
+        } else {
+            b.open("textarea", [
+                ("id", id.clone()),
+                ("name", id.clone()),
+                ("rows", "4"),
+                ("placeholder", placeholder.clone()),
+            ])
+        }
+        b.close("textarea")
+    } else if required {
+        b.void_element("input", [
+            ("id", id.clone()),
+            ("name", id.clone()),
+            ("type", kind.clone()),
+            ("placeholder", placeholder.clone()),
+            ("autocomplete", autocomplete.clone()),
+            ("required", "required"),
+        ])
+    } else {
+        b.void_element("input", [
+            ("id", id.clone()),
+            ("name", id.clone()),
+            ("type", kind.clone()),
+            ("placeholder", placeholder.clone()),
+            ("autocomplete", autocomplete.clone()),
+        ])
+    }
+    b.close("div")
+}
+
+fn render_contact(mut b: html.Buffer) {
+    b.open("section", [("class", "section contact"), ("id", "contact"), ("aria-labelledby", "contact-title")])
+
+    b.open("div", [("class", "contact-grid")])
+
+    b.open("div", [("class", "contact-copy")])
+    b.element("p", [("class", "code-comment"), ("data-reveal", "")], "<!-- Get In Touch -->")
+    display_heading(mut b, "contact-title", "display", "Let's Work", "Together")
+    b.element("p", [
+        ("class", "contact-lead"),
+        ("data-reveal", ""),
+        ("data-reveal-delay", "100"),
+    ], "Have a role in mind, a product to ship, or a hard problem worth solving? Send a note — my inbox is open.")
+    b.open("div", [
+        ("class", "contact-direct"),
+        ("data-reveal", ""),
+        ("data-reveal-delay", "160"),
+    ])
+    b.element("p", [("class", "contact-direct-label")], "// Direct lines")
+    contact_link(mut b, "mailto:${EMAIL}", EMAIL, ICON_MAIL, false)
+    contact_link(mut b, LINKEDIN_URL, "linkedin.com/in/adityadivine", ICON_LINKEDIN, true)
+    b.close("div")
+    b.close("div")
+
+    b.open("form", [
+        ("class", "contact-form"),
+        ("id", "contact-form"),
+        ("autocomplete", "on"),
+        ("novalidate", "novalidate"),
+        ("aria-label", "Contact form"),
+        ("data-reveal", ""),
+        ("data-reveal-delay", "180"),
+    ])
+
+    b.open("div", [("class", "form-row")])
+    form_field(mut b, "first-name", "First Name", "text", "Your first name", "given-name", true)
+    form_field(mut b, "last-name", "Last Name", "text", "Your last name", "family-name", true)
+    b.close("div")
+
+    form_field(mut b, "email", "Email address", "email", "you@email.com", "email", true)
+    form_field(mut b, "subject", "Subject", "text", "What is this about?", "off", false)
+    form_field(mut b, "message", "Message", "textarea", "Tell me a little about the role, project or idea…", "off", true)
+
+    b.open("div", [("class", "form-actions")])
+    b.open("button", [
+        ("class", "btn btn-solid"),
+        ("id", "send-btn"),
+        ("type", "submit"),
+    ])
+    b.raw_trusted(ICON_SEND)
+    b.open("span", [("class", "btn-label")])
+    b.text("Send message")
+    b.close("span")
+    b.close("button")
+    b.close("div")
+
+    b.element("p", [
+        ("class", "form-status"),
+        ("id", "form-status"),
+        ("role", "status"),
+        ("aria-live", "polite"),
+    ], "")
+
+    b.close("form")
+
+    b.close("div")
+
+    b.open("p", [
+        ("class", "colophon"),
+        ("data-reveal", ""),
+        ("data-reveal-delay", "220"),
+    ])
+    b.text("Rendered in ")
+    b.open("a", [("href", BLOOD_URL), ("target", "_blank"), ("rel", "noopener noreferrer")])
+    b.text("Blood")
+    b.close("a")
+    b.text(" · served natively · exported as static HTML.")
+    b.close("p")
+
+    b.close("section")
+}
+
+// ---------------------------------------------------------------------------
+// Command palette overlay
+// ---------------------------------------------------------------------------
+
+fn palette_item(mut b: html.Buffer, cmd: str, kind: str, label: str, icon: str, selected: bool) {
+    if selected {
+        b.open("li", [
+            ("class", "palette-item is-selected"),
+            ("role", "option"),
+            ("aria-selected", "true"),
+            ("data-cmd", cmd.clone()),
+            ("data-kind", kind.clone()),
+            ("data-label", label.clone()),
+        ])
+    } else {
+        b.open("li", [
+            ("class", "palette-item"),
+            ("role", "option"),
+            ("aria-selected", "false"),
+            ("data-cmd", cmd.clone()),
+            ("data-kind", kind.clone()),
+            ("data-label", label.clone()),
+        ])
+    }
+    b.raw_trusted(icon)
+    b.open("span", [("class", "palette-label")])
+    b.text(label)
+    b.close("span")
+    b.element("span", [("class", "palette-kind")], kind)
+    b.close("li")
+}
+
+fn render_palette(mut b: html.Buffer) {
+    b.open("div", [
+        ("class", "palette-overlay"),
+        ("id", "palette"),
+        ("role", "dialog"),
+        ("aria-modal", "true"),
+        ("aria-label", "Command palette"),
+        ("aria-hidden", "true"),
+    ])
+    b.open("div", [("class", "palette")])
+    b.void_element("input", [
+        ("class", "palette-input"),
+        ("id", "palette-input"),
+        ("type", "text"),
+        ("placeholder", "Search projects, commands, or sections…"),
+        ("autocomplete", "off"),
+        ("spellcheck", "false"),
+        ("aria-label", "Search commands"),
+        ("aria-controls", "palette-list"),
+    ])
+    b.open("ul", [
+        ("class", "palette-list"),
+        ("id", "palette-list"),
+        ("role", "listbox"),
+        ("aria-label", "Commands"),
+    ])
+    palette_item(mut b, "go-work", "Jump", "Work", ICON_HASH, true)
+    palette_item(mut b, "go-about", "Jump", "About me", ICON_USER, false)
+    palette_item(mut b, "go-experience", "Jump", "Experience", ICON_BRIEFCASE, false)
+    palette_item(mut b, "go-what-i-do", "Jump", "What I do", ICON_LAYERS, false)
+    palette_item(mut b, "go-tech-stack", "Jump", "Tech stack", ICON_CPU, false)
+    palette_item(mut b, "go-awards", "Jump", "Awards", ICON_AWARD, false)
+    palette_item(mut b, "go-contact", "Jump", "Contact me", ICON_MAIL, false)
+    palette_item(mut b, "copy-email", "Action", "Copy email address", ICON_COPY, false)
+    palette_item(mut b, "download-cv", "Action", "Download CV", ICON_DOWNLOAD, false)
+    palette_item(mut b, "toggle-theme", "Action", "Toggle light / dark theme", ICON_SUN, false)
+    palette_item(mut b, "theme-dark", "Theme", "Use VS Code Dark+", ICON_MOON, false)
+    palette_item(mut b, "theme-light", "Theme", "Use VS Code Light+", ICON_SUN, false)
+    palette_item(mut b, "theme-system", "Theme", "Use system setting", ICON_CPU, false)
+    palette_item(mut b, "open-github", "Link", "Open GitHub", ICON_GITHUB, false)
+    palette_item(mut b, "open-linkedin", "Link", "Open LinkedIn", ICON_LINKEDIN, false)
+    palette_item(mut b, "open-leetcode", "Link", "Open LeetCode", ICON_CODE, false)
+    let ps = projects()
+    for i in 0..ps.len() {
+        palette_item(mut b, "project-${ps[i].preview}", "Project", "${ps[i].name} details", ICON_CODE, false)
+    }
+    b.close("ul")
+    b.element("p", [("class", "palette-empty"), ("id", "palette-empty")], "No matching commands.")
+    b.close("div")
+    b.close("div")
+}
+
+// ---------------------------------------------------------------------------
+// Full page
+// ---------------------------------------------------------------------------
+
+/// Builds the complete single-page portfolio document.
+pub fn render_page() -> html.Buffer {
+    let b = html.Buffer.with_capacity(64_000)
+
+    b.doctype()
+    b.open("html", [("lang", "en"), ("class", "no-js")])
+    b.open("head", [])
+    b.void_element("meta", [("charset", "utf-8")])
+    b.void_element("meta", [("name", "viewport"), ("content", "width=device-width, initial-scale=1")])
+    b.element("title", [], "Aditya Raj | Full-Stack Software Engineer")
+    b.void_element("meta", [
+        ("name", "description"),
+        ("content", "Portfolio of Aditya Raj — Full-Stack Software Engineer building scalable and responsive web applications with React.js, Node.js, Express.js, PostgreSQL, Prisma and MongoDB."),
+    ])
+    b.void_element("meta", [("name", "author"), ("content", NAME)])
+    b.void_element("meta", [("name", "theme-color"), ("content", "#1E1E1E")])
+    b.void_element("meta", [("property", "og:type"), ("content", "website")])
+    b.void_element("meta", [("property", "og:title"), ("content", "Aditya Raj | Full-Stack Software Engineer")])
+    b.void_element("meta", [
+        ("property", "og:description"),
+        ("content", "Full-Stack Software Engineer at Commonwealth Bank — building scalable, responsive web applications and resilient APIs."),
+    ])
+    b.void_element("meta", [("property", "og:image"), ("content", OG_IMAGE_ROUTE)])
+    b.void_element("meta", [("property", "og:image:type"), ("content", "image/png")])
+    b.void_element("meta", [("property", "og:image:width"), ("content", "1200")])
+    b.void_element("meta", [("property", "og:image:height"), ("content", "630")])
+    b.void_element("meta", [("property", "og:image:alt"), ("content", "Aditya Raj portfolio in a VS Code inspired editor layout")])
+    b.void_element("meta", [("name", "twitter:card"), ("content", "summary")])
+    b.void_element("meta", [("name", "twitter:image"), ("content", OG_IMAGE_ROUTE)])
+
+    b.void_element("link", [("rel", "preconnect"), ("href", "https://fonts.googleapis.com")])
+    b.void_element("link", [
+        ("rel", "preconnect"),
+        ("href", "https://fonts.gstatic.com"),
+        ("crossorigin", "anonymous"),
+    ])
+    b.void_element("link", [
+        ("rel", "stylesheet"),
+        ("href", "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"),
+    ])
+    b.void_element("link", [("rel", "icon"), ("type", "image/svg+xml"), ("href", "favicon.svg")])
+    b.void_element("link", [("rel", "stylesheet"), ("href", "style.css")])
+    b.raw_trusted(r###"<script>try{var t=localStorage.getItem("portfolio-theme");if(t==="light"||(t!=="dark"&&matchMedia("(prefers-color-scheme: light)").matches)){document.documentElement.setAttribute("data-theme","light")}}catch(e){}</script>"###)
+    b.close("head")
+
+    b.open("body", [])
+    b.element("a", [("class", "skip-link"), ("href", "#main")], "Skip to content")
+
+    render_appbar(mut b)
+    render_activitybar(mut b)
+    render_tabbar(mut b)
+    render_sidebar(mut b)
+
+    b.open("div", [("class", "panel-resize panel-resize-left"), ("id", "sidebar-resize"), ("role", "separator"), ("tabindex", "0"), ("aria-orientation", "vertical"), ("aria-label", "Resize Explorer sidebar"), ("aria-valuemin", "240"), ("aria-valuemax", "520"), ("aria-valuenow", "320")])
+    b.close("div")
+    b.open("div", [("class", "panel-resize panel-resize-right"), ("id", "index-resize"), ("role", "separator"), ("tabindex", "0"), ("aria-orientation", "vertical"), ("aria-label", "Resize right panel"), ("aria-valuemin", "270"), ("aria-valuemax", "480"), ("aria-valuenow", "360")])
+    b.close("div")
+
+    b.open("div", [("class", "editor")])
+    render_breadcrumbs(mut b)
+    render_mobile_jump(mut b)
+    b.open("div", [("class", "editor-frame"), ("id", "editor-frame")])
+
+    b.open("div", [("class", "gutter"), ("aria-hidden", "true")])
+    b.open("pre", [("class", "gutter-lines"), ("id", "gutter-lines")])
+    b.text("1")
+    b.close("pre")
+    b.close("div")
+
+    b.open("div", [("class", "editor-content")])
+    b.open("div", [("class", "content-inner")])
+    b.open("main", [("id", "main")])
+
+    render_hero(mut b)
+    render_about(mut b)
+    render_work(mut b)
+    render_watermark(mut b, "University Rank 1", false, true)
+    render_experience(mut b)
+    render_capabilities(mut b)
+    render_tech_stack(mut b)
+    render_awards(mut b)
+    render_watermark(mut b, "KEEP BUILDING", true, false)
+    render_contact(mut b)
+
+    b.close("main")
+    b.close("div")
+    b.close("div")
+
+    b.close("div")
+    b.close("div")
+
+    render_index(mut b)
+    render_statusbar(mut b)
+    render_palette(mut b)
+
+    b.open("div", [
+        ("class", "toast-wrap"),
+        ("id", "toast-wrap"),
+        ("aria-live", "polite"),
+    ])
+    b.close("div")
+
+    b.raw_trusted(r###"<script src="script.js"></script>"###)
+    b.close("body")
+    b.close("html")
+
+    b
+}
+
+/// The full page as a string, used by the static exporter and tests.
+pub fn render_page_string() -> str {
+    html.Buffer.to_str(render_page())
+}
+
+// ---------------------------------------------------------------------------
+// Small static assets served alongside the page
+// ---------------------------------------------------------------------------
+
+pub const FAVICON_SVG: str = r###"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1E1E1E"/><rect x="1" y="1" width="62" height="62" rx="11" fill="none" stroke="#3C3C3C" stroke-width="2"/><text x="32" y="38" font-family="Inter, Arial, Helvetica, sans-serif" font-size="25" font-weight="800" letter-spacing="-1" text-anchor="middle" fill="#FFFFFF">AR</text><rect x="15" y="46" width="34" height="4" rx="2" fill="#007ACC"/></svg>"###
+
+pub const ROBOTS_TXT: str = "User-agent: *\nAllow: /\n"

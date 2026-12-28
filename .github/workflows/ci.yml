@@ -1,0 +1,77 @@
+﻿name: Portfolio CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-export:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install Blood prerequisites
+        run: sudo apt-get update && sudo apt-get install -y clang
+
+      - name: Install Blood
+        run: |
+          curl -fsSLO https://raw.githubusercontent.com/anomalyco/blood/HEAD/tools/install/install.sh
+          sh install.sh
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
+
+      - name: Select the project toolchain
+        run: |
+          blood toolchain install 0.0.25
+          blood toolchain use 0.0.25
+
+      - name: Run Blood checks
+        run: |
+          blood test
+          blood check
+          blood lint
+
+      - name: Export static site
+        run: blood run portfolio.export.main
+
+      - name: Set up Node.js for browser smoke checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Playwright in runner temp directory
+        run: npm install --prefix "$RUNNER_TEMP/portfolio-playwright" --no-save playwright
+
+      - name: Install Chromium
+        run: "$RUNNER_TEMP/portfolio-playwright/node_modules/.bin/playwright install --with-deps chromium"
+
+      - name: Serve static export
+        run: |
+          python3 -m http.server 4173 --directory dist > "$RUNNER_TEMP/portfolio-http.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/portfolio-http.pid"
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/portfolio-http.log"
+          exit 1
+
+      - name: Run desktop and mobile smoke checks
+        env:
+          NODE_PATH: ${{ runner.temp }}/portfolio-playwright/node_modules
+          PORTFOLIO_URL: http://127.0.0.1:4173/
+        run: node scripts/portfolio-smoke.cjs
+
+      - name: Upload static site artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+
+      # Publishing is intentionally not configured until the repository's
+      # GitHub Pages target and deployment permissions are known.
