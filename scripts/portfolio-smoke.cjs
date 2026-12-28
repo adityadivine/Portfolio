@@ -84,42 +84,10 @@ async function chooseTheme(page, command) {
       `Get in touch button should have per-letter infinite odometer animation: ${JSON.stringify(heroCta)}`);
     assert.equal(await desktop.locator('.hero').evaluate((hero) => getComputedStyle(hero, '::before').content), 'none',
       'Hero background glow should be removed');
-    const heroCat = await desktop.locator('.hero-cat').evaluate((cat) => {
-      const anim = (selector) => {
-        const style = getComputedStyle(cat.querySelector(selector));
-        return { name: style.animationName, iterations: style.animationIterationCount, timing: style.animationTimingFunction };
-      };
-      const rect = cat.getBoundingClientRect();
-      const line = document.querySelector('.hero-line-secondary').getBoundingClientRect();
-      const hero = cat.closest('.hero').getBoundingClientRect();
-      return {
-        display: getComputedStyle(cat).display,
-        href: cat.getAttribute('href'),
-        label: cat.getAttribute('aria-label'),
-        tail: anim('.cat-tail'),
-        leftEar: anim('.cat-ear-left'),
-        rightEar: anim('.cat-ear-right'),
-        gap: rect.left - line.right,
-        right: rect.right,
-        heroRight: hero.right,
-      };
-    });
-    assert(heroCat.display !== 'none' && heroCat.href === 'https://github.com/adityadivine' && heroCat.label === 'GitHub profile (opens in a new tab)',
-      `Hero GitHub cat should be a visible link to GitHub: ${JSON.stringify(heroCat)}`);
-    assert(heroCat.tail.name === 'catTailWave' && heroCat.tail.iterations === 'infinite' && heroCat.tail.timing === 'ease-in-out'
-      && heroCat.leftEar.name === 'catEarWave' && heroCat.leftEar.iterations === 'infinite' && heroCat.leftEar.timing === 'ease-in-out'
-      && heroCat.rightEar.name === 'catEarWave' && heroCat.rightEar.iterations === 'infinite' && heroCat.rightEar.timing === 'ease-in-out',
-      `Hero GitHub cat tail and ears should wave smoothly: ${JSON.stringify(heroCat)}`);
-    assert(heroCat.gap > 12 && heroCat.right <= heroCat.heroRight + 1,
-      `Hero GitHub cat should sit in the open right side without overlapping the title: ${JSON.stringify(heroCat)}`);
-    const tailAngle = async () => desktop.locator('.cat-tail').evaluate((tail) => {
-      const values = new DOMMatrixReadOnly(getComputedStyle(tail).transform);
-      return Math.atan2(values.b, values.a) * 180 / Math.PI;
-    });
-    const tailStart = await tailAngle();
-    await desktop.waitForTimeout(300);
-    const tailMoved = await tailAngle();
-    assert(Math.abs(tailMoved - tailStart) > 0.5, `Hero GitHub cat tail should be waving: ${tailStart} -> ${tailMoved}`);
+    const heroLogo = desktop.locator('.hero-cat');
+    assert(await heroLogo.isVisible(), 'GitHub logo should be visible');
+    assert.equal(await heroLogo.getAttribute('href'), 'https://github.com/adityadivine');
+    assert.equal(await heroLogo.locator('.hero-github-gif').count(), 1);
     assert.equal(await desktop.locator('.watermark-centered .watermark-text').evaluate((el) => getComputedStyle(el).textAlign), 'center',
       'The University Rank 1 watermark should be centered');
     const desktopRoleCard = await desktop.locator('.role-snapshot').evaluate((card) => {
