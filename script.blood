@@ -612,10 +612,20 @@ pub const SITE_JS: str = r###"/* Aditya Raj — VS Code-inspired portfolio inter
     var dialogTagline = document.getElementById("project-dialog-tagline");
     var dialogDescription = document.getElementById("project-dialog-description");
     var dialogLink = document.getElementById("project-dialog-link");
+    var dialogDemo = document.getElementById("project-dialog-demo");
     if (dialogTitle) dialogTitle.textContent = title ? title.textContent : "Project";
     if (dialogTagline) dialogTagline.textContent = tagline ? tagline.textContent : "";
     if (dialogDescription) dialogDescription.textContent = description ? description.textContent : "";
     if (dialogLink && repository) dialogLink.href = repository.href;
+    var demo = $(".work-demo-link", card);
+    if (dialogDemo) {
+      if (demo) {
+        dialogDemo.href = demo.href;
+        dialogDemo.hidden = false;
+      } else {
+        dialogDemo.hidden = true;
+      }
+    }
     if (projectStack) {
       projectStack.textContent = "";
       var originalStack = $(".stack-pills", card);

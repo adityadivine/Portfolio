@@ -35,21 +35,29 @@ test "content: socials" {
 test "content: featured projects" {
     let ps = projects()
     assert ps.len() == 4
-    assert ps[0].name == "DEVTRACK"
-    assert ps[0].tagline == "Developer Productivity Platform"
-    assert ps[0].url == "https://github.com/adityadivine/DevTrack"
-    assert ps[0].stack.len() == 8
-    assert ps[0].stack[0] == "React.js"
-    assert ps[0].stack[7] == "CSS"
-    assert ps[0].preview == "devtrack"
-    assert ps[1].name == "WANDERLUST"
-    assert ps[1].url == "https://github.com/adityadivine/WanderLust"
-    assert ps[1].preview == "wanderlust"
-    assert ps[2].name == "OMNIFOOD"
-    assert ps[2].url == "https://github.com/adityadivine/Omnifood"
-    assert ps[2].preview == "omnifood"
+    assert ps[0].name == "BUGREWIND"
+    assert ps[0].tagline == "Retrospective Defect Detection Lab"
+    assert ps[0].url == "https://github.com/adityadivine/BugRewind"
+    assert ps[0].demo == "https://adityadivine.github.io/BugRewind/"
+    assert ps[0].image == "assets/projects/bugrewind.png"
+    assert ps[0].stack.len() == 7
+    assert ps[0].stack[0] == "TypeScript"
+    assert ps[0].stack[6] == "LangGraph"
+    assert ps[0].preview == "bugrewind"
+    assert ps[1].name == "DEVTRACK"
+    assert ps[1].url == "https://github.com/adityadivine/DevTrack"
+    assert ps[1].demo == "https://adityadivine.github.io/DevTrack/"
+    assert ps[1].image == "assets/projects/devtrack.png"
+    assert ps[1].preview == "devtrack"
+    assert ps[2].name == "TESTAFTERLIFE"
+    assert ps[2].url == "https://github.com/adityadivine/TestAfterlife"
+    assert ps[2].demo == "https://adityadivine.github.io/TestAfterlife/"
+    assert ps[2].image == "assets/projects/testafterlife.png"
+    assert ps[2].preview == "testafterlife"
     assert ps[3].name == "MORE ON GITHUB"
     assert ps[3].url == GITHUB_URL
+    assert ps[3].demo == ""
+    assert ps[3].image == ""
     assert ps[3].stack.len() == 0
     assert ps[3].preview == "github"
 }
@@ -217,13 +225,22 @@ test "render: verified resume copy" {
     assert page.contains("Full-Stack")
     assert page.contains("Software Engineer")
     assert page.contains("Commonwealth Bank")
+    assert page.contains("BUGREWIND")
     assert page.contains("DEVTRACK")
-    assert page.contains("WANDERLUST")
-    assert page.contains("OMNIFOOD")
+    assert page.contains("TESTAFTERLIFE")
     assert page.contains("MORE ON GITHUB")
-    assert page.contains("Developer Productivity Platform")
-    assert page.contains("Hotel Booking Platform")
-    assert page.contains("Responsive Food Delivery Web App")
+    assert page.contains("Retrospective Defect Detection Lab")
+    assert page.contains("Coding Practice &amp; Job Application Tracker")
+    assert page.contains("Historical Test Archaeology Lab")
+    assert page.contains("src=\"assets/projects/bugrewind.png\"")
+    assert page.contains("src=\"assets/projects/devtrack.png\"")
+    assert page.contains("src=\"assets/projects/testafterlife.png\"")
+    assert page.contains("https://adityadivine.github.io/BugRewind/")
+    assert page.contains("https://adityadivine.github.io/DevTrack/")
+    assert page.contains("https://adityadivine.github.io/TestAfterlife/")
+    assert page.contains("Live demo")
+    assert !page.contains("WANDERLUST")
+    assert !page.contains("OMNIFOOD")
     assert page.contains("Inside My")
     assert page.contains("Engineering Core")
     assert page.contains("Graduate Software Engineer")
@@ -393,60 +410,75 @@ fn sample_bytes() -> Vec<u8> {
 
 test "routes: registry order matches route ids" {
     let rts = routes()
-    assert rts.len() == 9
+    assert rts.len() == 12
     assert http.get_route("/").path == "/"
 }
 
 test "routes: responses for every route id" {
     let empty: Vec<u8> = []
 
-    let home = route_response(0u32, empty, empty, empty)
+    let home = route_response(0u32, empty, empty, empty, empty, empty, empty)
     assert home.status == 200u16
     assert home.content_type.contains("text/html")
     assert home.headers.contains("nosniff")
     assert home.headers.contains("no-cache")
 
-    let index = route_response(1u32, empty, empty, empty)
+    let index = route_response(1u32, empty, empty, empty, empty, empty, empty)
     assert index.status == 200u16
     assert index.content_type.contains("text/html")
 
-    let css = route_response(2u32, empty, empty, empty)
+    let css = route_response(2u32, empty, empty, empty, empty, empty, empty)
     assert css.status == 200u16
     assert css.content_type == "text/css; charset=utf-8"
 
-    let js = route_response(3u32, empty, empty, empty)
+    let js = route_response(3u32, empty, empty, empty, empty, empty, empty)
     assert js.status == 200u16
     assert js.content_type == "text/javascript; charset=utf-8"
 
-    let missing_img = route_response(4u32, empty, empty, empty)
+    let missing_img = route_response(4u32, empty, empty, empty, empty, empty, empty)
     assert missing_img.status == 404u16
 
-    let img = route_response(4u32, sample_bytes(), empty, empty)
+    let img = route_response(4u32, sample_bytes(), empty, empty, empty, empty, empty)
     assert img.status == 200u16
     assert img.content_type == "image/jpeg"
 
-    let missing_cv = route_response(5u32, empty, empty, empty)
+    let missing_cv = route_response(5u32, empty, empty, empty, empty, empty, empty)
     assert missing_cv.status == 404u16
 
-    let cv = route_response(5u32, empty, sample_bytes(), empty)
+    let cv = route_response(5u32, empty, sample_bytes(), empty, empty, empty, empty)
     assert cv.status == 200u16
     assert cv.content_type == "application/pdf"
 
-    let icon = route_response(6u32, empty, empty, empty)
+    let icon = route_response(6u32, empty, empty, empty, empty, empty, empty)
     assert icon.status == 200u16
     assert icon.content_type == "image/svg+xml"
 
-    let robots = route_response(7u32, empty, empty, empty)
+    let robots = route_response(7u32, empty, empty, empty, empty, empty, empty)
     assert robots.status == 200u16
     assert robots.content_type == "text/plain; charset=utf-8"
 
-    let og = route_response(8u32, empty, empty, sample_bytes())
+    let og = route_response(8u32, empty, empty, sample_bytes(), empty, empty, empty)
     assert og.status == 200u16
     assert og.content_type == "image/png"
 
-    let missing_og = route_response(8u32, empty, empty, empty)
+    let missing_og = route_response(8u32, empty, empty, empty, empty, empty, empty)
     assert missing_og.status == 404u16
 
-    let nf = route_response(99u32, empty, empty, empty)
+    let bugrewind_shot = route_response(9u32, empty, empty, empty, sample_bytes(), empty, empty)
+    assert bugrewind_shot.status == 200u16
+    assert bugrewind_shot.content_type == "image/png"
+
+    let devtrack_shot = route_response(10u32, empty, empty, empty, empty, sample_bytes(), empty)
+    assert devtrack_shot.status == 200u16
+    assert devtrack_shot.content_type == "image/png"
+
+    let testafterlife_shot = route_response(11u32, empty, empty, empty, empty, empty, sample_bytes())
+    assert testafterlife_shot.status == 200u16
+    assert testafterlife_shot.content_type == "image/png"
+
+    let missing_shot = route_response(9u32, empty, empty, empty, empty, empty, empty)
+    assert missing_shot.status == 404u16
+
+    let nf = route_response(99u32, empty, empty, empty, empty, empty, empty)
     assert nf.status == 404u16
 }

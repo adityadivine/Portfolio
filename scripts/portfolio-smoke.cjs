@@ -233,7 +233,7 @@ async function chooseTheme(page, command) {
     await desktop.locator('[data-project-filter="frontend"]').click();
     assert.equal(await desktop.locator('.work-card:visible').count(), 3);
     await desktop.locator('[data-project-filter="backend"]').click();
-    assert.equal(await desktop.locator('.work-card:visible').count(), 2);
+    assert.equal(await desktop.locator('.work-card:visible').count(), 3);
     await desktop.locator('[data-project-filter="all"]').click();
     assert.equal(await desktop.locator('.work-card:visible').count(), 4);
 

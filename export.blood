@@ -44,6 +44,14 @@ fn write_site() needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std
     let _ = std.sys.Fs.make_dir_all("dist/assets")?
     let _ = std.sys.Fs.write("dist/assets/og-card.png", og_image)?
 
+    let _ = std.sys.Fs.make_dir_all("dist/assets/projects")?
+    let bugrewind_shot: Vec<u8> = portfolio.bugrewind_shot_bytes()?
+    let _ = std.sys.Fs.write("dist/assets/projects/bugrewind.png", bugrewind_shot)?
+    let devtrack_shot: Vec<u8> = portfolio.devtrack_shot_bytes()?
+    let _ = std.sys.Fs.write("dist/assets/projects/devtrack.png", devtrack_shot)?
+    let testafterlife_shot: Vec<u8> = portfolio.testafterlife_shot_bytes()?
+    let _ = std.sys.Fs.write("dist/assets/projects/testafterlife.png", testafterlife_shot)?
+
     let cv: Vec<u8> = try {
         portfolio.cv_bytes()?
     } catch {
@@ -81,6 +89,9 @@ fn smoke_check() needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, st
     require_reference(page, "src=\"assets/profile.jpg\"", "portrait")?
     require_reference(page, "href=\"Aditya-2026.pdf\"", "CV")?
     require_reference(page, "property=\"og:image\" content=\"assets/og-card.png\"", "Open Graph image")?
+    require_reference(page, "src=\"assets/projects/bugrewind.png\"", "BugRewind screenshot")?
+    require_reference(page, "src=\"assets/projects/devtrack.png\"", "DevTrack screenshot")?
+    require_reference(page, "src=\"assets/projects/testafterlife.png\"", "TestAfterlife screenshot")?
 
     require_nonempty("dist/style.css", "stylesheet")?
     require_nonempty("dist/script.js", "interaction script")?
@@ -88,5 +99,8 @@ fn smoke_check() needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, st
     require_nonempty("dist/assets/profile.jpg", "portrait")?
     require_nonempty("dist/Aditya-2026.pdf", "CV")?
     require_nonempty("dist/assets/og-card.png", "Open Graph image")?
+    require_nonempty("dist/assets/projects/bugrewind.png", "BugRewind screenshot")?
+    require_nonempty("dist/assets/projects/devtrack.png", "DevTrack screenshot")?
+    require_nonempty("dist/assets/projects/testafterlife.png", "TestAfterlife screenshot")?
     std.sys.Stdio.eprintln("static export smoke check passed: HTML references and local assets are present")
 }
