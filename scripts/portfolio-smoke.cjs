@@ -299,11 +299,18 @@ async function chooseTheme(page, command) {
     // Explicit theme commands and system-following mode.
     await chooseTheme(desktop, 'theme-light');
     assert.equal(await desktop.locator('html').getAttribute('data-theme'), 'light');
+    const previewMode = () => desktop.locator('.work-card .work-preview-shot').first().evaluate((preview) => {
+      const light = preview.querySelector('.work-shot-light');
+      const dark = preview.querySelector('.work-shot-dark');
+      return { light: getComputedStyle(light).display, dark: getComputedStyle(dark).display };
+    });
+    assert.deepEqual(await previewMode(), { light: 'block', dark: 'none' }, 'Light theme should show light-mode screenshots');
     await desktop.emulateMedia({ colorScheme: 'dark' });
     await chooseTheme(desktop, 'theme-system');
     assert.notEqual(await desktop.locator('html').getAttribute('data-theme'), 'light');
     await chooseTheme(desktop, 'theme-dark');
     assert.notEqual(await desktop.locator('html').getAttribute('data-theme'), 'light');
+    assert.deepEqual(await previewMode(), { light: 'none', dark: 'block' }, 'Dark theme should show dark-mode screenshots');
     await desktop.keyboard.press('Control+b');
     assert.equal(await desktop.locator('html').getAttribute('data-theme'), 'light');
     await desktop.keyboard.press('Control+b');

@@ -27,9 +27,12 @@ pub const OG_IMAGE_FILE: str = "assets/og-card.png"
 pub const BUGREWIND_DEMO_URL: str = "https://adityadivine.github.io/BugRewind/"
 pub const DEVTRACK_DEMO_URL: str = "https://adityadivine.github.io/DevTrack/"
 pub const TESTAFTERLIFE_DEMO_URL: str = "https://adityadivine.github.io/TestAfterlife/"
-pub const BUGREWIND_SHOT_ROUTE: str = "assets/projects/bugrewind.png"
-pub const DEVTRACK_SHOT_ROUTE: str = "assets/projects/devtrack.png"
-pub const TESTAFTERLIFE_SHOT_ROUTE: str = "assets/projects/testafterlife.png"
+pub const BUGREWIND_SHOT_LIGHT_ROUTE: str = "assets/projects/bugrewind-light.png"
+pub const BUGREWIND_SHOT_DARK_ROUTE: str = "assets/projects/bugrewind-dark.png"
+pub const DEVTRACK_SHOT_LIGHT_ROUTE: str = "assets/projects/devtrack-light.png"
+pub const DEVTRACK_SHOT_DARK_ROUTE: str = "assets/projects/devtrack-dark.png"
+pub const TESTAFTERLIFE_SHOT_LIGHT_ROUTE: str = "assets/projects/testafterlife-light.png"
+pub const TESTAFTERLIFE_SHOT_DARK_ROUTE: str = "assets/projects/testafterlife-dark.png"
 
 // ---------------------------------------------------------------------------
 // Structs
@@ -48,7 +51,8 @@ pub struct Project {
     pub url: str,
     pub demo: str,
     pub preview: str,
-    pub image: str,
+    pub image_light: str,
+    pub image_dark: str,
 }
 
 pub struct TimelineEntry {
@@ -138,7 +142,8 @@ pub fn projects() -> Vec<Project> {
         url: "https://github.com/adityadivine/BugRewind",
         demo: BUGREWIND_DEMO_URL,
         preview: "bugrewind",
-        image: BUGREWIND_SHOT_ROUTE,
+        image_light: BUGREWIND_SHOT_LIGHT_ROUTE,
+        image_dark: BUGREWIND_SHOT_DARK_ROUTE,
     })
 
     out.push(Project {
@@ -149,7 +154,8 @@ pub fn projects() -> Vec<Project> {
         url: "https://github.com/adityadivine/DevTrack",
         demo: DEVTRACK_DEMO_URL,
         preview: "devtrack",
-        image: DEVTRACK_SHOT_ROUTE,
+        image_light: DEVTRACK_SHOT_LIGHT_ROUTE,
+        image_dark: DEVTRACK_SHOT_DARK_ROUTE,
     })
 
     out.push(Project {
@@ -160,7 +166,8 @@ pub fn projects() -> Vec<Project> {
         url: "https://github.com/adityadivine/TestAfterlife",
         demo: TESTAFTERLIFE_DEMO_URL,
         preview: "testafterlife",
-        image: TESTAFTERLIFE_SHOT_ROUTE,
+        image_light: TESTAFTERLIFE_SHOT_LIGHT_ROUTE,
+        image_dark: TESTAFTERLIFE_SHOT_DARK_ROUTE,
     })
 
     let empty: Vec<str> = []
@@ -172,7 +179,8 @@ pub fn projects() -> Vec<Project> {
         url: GITHUB_URL,
         demo: "",
         preview: "github",
-        image: "",
+        image_light: "",
+        image_dark: "",
     })
 
     out

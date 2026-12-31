@@ -45,12 +45,18 @@ fn write_site() needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std
     let _ = std.sys.Fs.write("dist/assets/og-card.png", og_image)?
 
     let _ = std.sys.Fs.make_dir_all("dist/assets/projects")?
-    let bugrewind_shot: Vec<u8> = portfolio.bugrewind_shot_bytes()?
-    let _ = std.sys.Fs.write("dist/assets/projects/bugrewind.png", bugrewind_shot)?
-    let devtrack_shot: Vec<u8> = portfolio.devtrack_shot_bytes()?
-    let _ = std.sys.Fs.write("dist/assets/projects/devtrack.png", devtrack_shot)?
-    let testafterlife_shot: Vec<u8> = portfolio.testafterlife_shot_bytes()?
-    let _ = std.sys.Fs.write("dist/assets/projects/testafterlife.png", testafterlife_shot)?
+    let bugrewind_light_shot: Vec<u8> = portfolio.bugrewind_light_shot_bytes()?
+    let _ = std.sys.Fs.write("dist/assets/projects/bugrewind-light.png", bugrewind_light_shot)?
+    let bugrewind_dark_shot: Vec<u8> = portfolio.bugrewind_dark_shot_bytes()?
+    let _ = std.sys.Fs.write("dist/assets/projects/bugrewind-dark.png", bugrewind_dark_shot)?
+    let devtrack_light_shot: Vec<u8> = portfolio.devtrack_light_shot_bytes()?
+    let _ = std.sys.Fs.write("dist/assets/projects/devtrack-light.png", devtrack_light_shot)?
+    let devtrack_dark_shot: Vec<u8> = portfolio.devtrack_dark_shot_bytes()?
+    let _ = std.sys.Fs.write("dist/assets/projects/devtrack-dark.png", devtrack_dark_shot)?
+    let testafterlife_light_shot: Vec<u8> = portfolio.testafterlife_light_shot_bytes()?
+    let _ = std.sys.Fs.write("dist/assets/projects/testafterlife-light.png", testafterlife_light_shot)?
+    let testafterlife_dark_shot: Vec<u8> = portfolio.testafterlife_dark_shot_bytes()?
+    let _ = std.sys.Fs.write("dist/assets/projects/testafterlife-dark.png", testafterlife_dark_shot)?
 
     let cv: Vec<u8> = try {
         portfolio.cv_bytes()?
@@ -89,9 +95,12 @@ fn smoke_check() needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, st
     require_reference(page, "src=\"assets/profile.jpg\"", "portrait")?
     require_reference(page, "href=\"Aditya-2026.pdf\"", "CV")?
     require_reference(page, "property=\"og:image\" content=\"assets/og-card.png\"", "Open Graph image")?
-    require_reference(page, "src=\"assets/projects/bugrewind.png\"", "BugRewind screenshot")?
-    require_reference(page, "src=\"assets/projects/devtrack.png\"", "DevTrack screenshot")?
-    require_reference(page, "src=\"assets/projects/testafterlife.png\"", "TestAfterlife screenshot")?
+    require_reference(page, "src=\"assets/projects/bugrewind-light.png\"", "BugRewind light screenshot")?
+    require_reference(page, "src=\"assets/projects/bugrewind-dark.png\"", "BugRewind dark screenshot")?
+    require_reference(page, "src=\"assets/projects/devtrack-light.png\"", "DevTrack light screenshot")?
+    require_reference(page, "src=\"assets/projects/devtrack-dark.png\"", "DevTrack dark screenshot")?
+    require_reference(page, "src=\"assets/projects/testafterlife-light.png\"", "TestAfterlife light screenshot")?
+    require_reference(page, "src=\"assets/projects/testafterlife-dark.png\"", "TestAfterlife dark screenshot")?
 
     require_nonempty("dist/style.css", "stylesheet")?
     require_nonempty("dist/script.js", "interaction script")?
@@ -99,8 +108,11 @@ fn smoke_check() needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, st
     require_nonempty("dist/assets/profile.jpg", "portrait")?
     require_nonempty("dist/Aditya-2026.pdf", "CV")?
     require_nonempty("dist/assets/og-card.png", "Open Graph image")?
-    require_nonempty("dist/assets/projects/bugrewind.png", "BugRewind screenshot")?
-    require_nonempty("dist/assets/projects/devtrack.png", "DevTrack screenshot")?
-    require_nonempty("dist/assets/projects/testafterlife.png", "TestAfterlife screenshot")?
+    require_nonempty("dist/assets/projects/bugrewind-light.png", "BugRewind light screenshot")?
+    require_nonempty("dist/assets/projects/bugrewind-dark.png", "BugRewind dark screenshot")?
+    require_nonempty("dist/assets/projects/devtrack-light.png", "DevTrack light screenshot")?
+    require_nonempty("dist/assets/projects/devtrack-dark.png", "DevTrack dark screenshot")?
+    require_nonempty("dist/assets/projects/testafterlife-light.png", "TestAfterlife light screenshot")?
+    require_nonempty("dist/assets/projects/testafterlife-dark.png", "TestAfterlife dark screenshot")?
     std.sys.Stdio.eprintln("static export smoke check passed: HTML references and local assets are present")
 }
