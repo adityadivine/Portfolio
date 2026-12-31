@@ -41,9 +41,12 @@ The project has no Node.js runtime dependency for the site itself. Node/Playwrig
 │   ├── Aditya-2026.pdf        # Downloadable CV (served inline and copied to dist/)
 │   ├── og-card.png            # 1200×630 Open Graph / social preview card
 │   └── projects/
-│       ├── bugrewind.png      # GitHub Pages screenshot preview
-│       ├── devtrack.png       # GitHub Pages screenshot preview
-│       └── testafterlife.png  # GitHub Pages screenshot preview
+│       ├── bugrewind-light.png      # BugRewind light-mode screenshot
+│       ├── bugrewind-dark.png       # BugRewind dark-mode screenshot
+│       ├── devtrack-light.png       # DevTrack light-mode screenshot
+│       ├── devtrack-dark.png        # DevTrack dark-mode screenshot
+│       ├── testafterlife-light.png  # TestAfterlife light-mode screenshot
+│       └── testafterlife-dark.png   # TestAfterlife dark-mode screenshot
 ├── scripts/
 │   ├── make_cv.py             # Optional Python generator for a resume PDF
 │   ├── make_og_card.py        # Generates the 1200×630 Open Graph card
@@ -63,13 +66,13 @@ Locally generated files such as `dist/`, `portfolio.exe`, `server.out`, `server.
 
 | File | Responsibility |
 | --- | --- |
-| `main.blood` | Entry point `portfolio.main`. Loads the portrait, CV, Open Graph card, and project screenshot bytes, builds the `Portfolio` HTTP layer, serves twelve routes on `http://127.0.0.1:3000`, and adds security/cache headers to the HTML response. |
+| `main.blood` | Entry point `portfolio.main`. Loads the portrait, CV, Open Graph card, and project screenshot bytes, builds the `Portfolio` HTTP layer, serves fifteen routes on `http://127.0.0.1:3000`, and adds security/cache headers to the HTML response. |
 | `content.blood` | Single source of truth for all portfolio content and constants (`NAME`, `ROLE`, `EMAIL`, `CV_ROUTE`, project lists, experience, tech stack, certifications, socials, icons). Update content here rather than editing rendered HTML. |
 | `render.blood` | Builds the complete document with `html.Buffer`: `<head>` metadata, Open Graph/Twitter tags, theme bootstrap, workbench chrome, every page section, project dialog, command palette, toast container, status bar, favicon, and `robots.txt`. |
 | `styles.blood` | Contains `SITE_CSS`. Defines VS Code Dark+ and Light+ tokens (`:root` and `html[data-theme="light"]`), the workbench layout, responsive breakpoints, animations, reduced-motion handling, and print styles. |
 | `script.blood` | Contains `SITE_JS`, a self-contained IIFE with no dependencies. Handles the IST clock, theme toggle/system preference/cross-tab sync, tabs, scroll-spy, breadcrumbs, Explorer tree, resizable panels, project/tech/experience controls, project detail dialog, command palette and shortcuts, contact validation + Gmail draft/mailto fallback, clipboard toasts, and scroll reveals. |
 | `export.blood` | `portfolio.export.main` writes the rendered HTML, CSS, JS, favicon, robots file, portrait, CV, social card, and project screenshots into `dist/`. It then runs a smoke check that verifies key HTML references and non-empty assets. |
-| `tests.blood` | Blood test suite covering profile/content constants, socials, rendered sections and verified copy, workbench markup, key CSS/JS hooks, static output content, and all twelve route responses. |
+| `tests.blood` | Blood test suite covering profile/content constants, socials, rendered sections and verified copy, workbench markup, key CSS/JS hooks, static output content, and all fifteen route responses. |
 
 ### Folders
 
@@ -93,7 +96,7 @@ Locally generated files such as `dist/`, `portfolio.exe`, `server.out`, `server.
 
 1. `main.blood` reads the profile portrait, CV, Open Graph card, and project screenshots into memory.
 2. It provides the `Portfolio` `http.App` layer with those byte buffers.
-3. `routes()` registers twelve endpoints; the router maps each request to a numeric route id.
+3. `routes()` registers fifteen endpoints; the router maps each request to a numeric route id.
 4. `route_response()` returns the matching response:
    - HTML is rendered fresh via `render_page()` with `Cache-Control: no-cache` plus `X-Content-Type-Options` and `Referrer-Policy` headers.
    - CSS and JS are served from `SITE_CSS` and `SITE_JS`.
@@ -110,9 +113,12 @@ Locally generated files such as `dist/`, `portfolio.exe`, `server.out`, `server.
 | `/favicon.svg` | Inline monogram favicon (`image/svg+xml`) |
 | `/robots.txt` | Allow-all robots file (`text/plain`) |
 | `/assets/og-card.png` | Social preview image (`image/png`) |
-| `/assets/projects/bugrewind.png` | BugRewind screenshot (`image/png`) |
-| `/assets/projects/devtrack.png` | DevTrack screenshot (`image/png`) |
-| `/assets/projects/testafterlife.png` | TestAfterlife screenshot (`image/png`) |
+| `/assets/projects/bugrewind-light.png` | BugRewind light-mode screenshot (`image/png`) |
+| `/assets/projects/bugrewind-dark.png` | BugRewind dark-mode screenshot (`image/png`) |
+| `/assets/projects/devtrack-light.png` | DevTrack light-mode screenshot (`image/png`) |
+| `/assets/projects/devtrack-dark.png` | DevTrack dark-mode screenshot (`image/png`) |
+| `/assets/projects/testafterlife-light.png` | TestAfterlife light-mode screenshot (`image/png`) |
+| `/assets/projects/testafterlife-dark.png` | TestAfterlife dark-mode screenshot (`image/png`) |
 
 ### Static export flow
 
@@ -130,7 +136,7 @@ HTML uses relative paths (`style.css`, `script.js`, `assets/profile.jpg`, `Adity
 - VS Code Dark+ / Light+ themes with system-preference mode, cross-tab sync, and an inline pre-paint theme bootstrap.
 - Resizable Explorer and right-hand Outline panels with saved widths and keyboard support; the Outline toggle lives at the right end of the breadcrumb bar.
 - Collapsible Explorer workspace/assets folders with persisted state.
-- Featured work cards with real GitHub Pages screenshots, live-demo links, project category filters, project detail `<dialog>`, experience list/timeline toggle, and tech-stack filters.
+- Featured work cards with real GitHub Pages screenshots that swap to match the active light/dark theme, live-demo links, project category filters, project detail `<dialog>`, experience list/timeline toggle, and tech-stack filters.
 - Command palette (`Ctrl/Cmd+K`), project/section search (`Ctrl/Cmd+Shift+F`), theme shortcut (`Ctrl/Cmd+B`), and `F6` focus cycling.
 - Contact form validation that opens a prefilled Gmail draft and falls back to `mailto:`.
 - Animated hero, scroll progress, scroll reveals, project card motion, and watermark drift, all disabled or simplified under `prefers-reduced-motion`.
@@ -200,7 +206,7 @@ If `PORTFOLIO_URL` is omitted, the script defaults to `http://127.0.0.1:4173/`.
 - **Downloadable CV:** replace `assets/Aditya-2026.pdf` and keep the route/name constants in sync if the filename changes. The exporter copies this file to `dist/`.
 - **Portrait:** replace `assets/profile.jpg`.
 - **Social card:** replace `assets/og-card.png` (or regenerate it with `python scripts/make_og_card.py`).
-- **Project screenshots:** replace `assets/projects/bugrewind.png`, `devtrack.png`, or `testafterlife.png` with fresh 1280×800 screenshots of each live GitHub Pages site; keep the project `demo` and `image` constants in `content.blood` in sync.
+- **Project screenshots:** replace the `assets/projects/{bugrewind,devtrack,testafterlife}-{light,dark}.png` files with fresh 1280×800 screenshots of each live GitHub Pages site; keep the `image_light` and `image_dark` constants in `content.blood` in sync.
 - **Styling:** edit `styles.blood` (`SITE_CSS`); both Dark+ and Light+ tokens live at the top of the file.
 - **Interactions:** edit `script.blood` (`SITE_JS`). It is plain browser JavaScript inside a Blood raw string.
 - **Metadata/OG tags:** edit the `<head>` section of `render_page()` in `render.blood`.

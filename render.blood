@@ -725,9 +725,18 @@ fn project_categories(p: Project) -> str {
 fn render_project_shot(mut b: html.Buffer, p: Project) {
     b.open("div", [("class", "work-preview work-preview-shot")])
     b.void_element("img", [
-        ("class", "work-shot"),
-        ("src", p.image.clone()),
-        ("alt", "${p.name} live site screenshot"),
+        ("class", "work-shot work-shot-light"),
+        ("src", p.image_light.clone()),
+        ("alt", "${p.name} live site screenshot in light mode"),
+        ("width", "1280"),
+        ("height", "800"),
+        ("loading", "lazy"),
+        ("decoding", "async"),
+    ])
+    b.void_element("img", [
+        ("class", "work-shot work-shot-dark"),
+        ("src", p.image_dark.clone()),
+        ("alt", "${p.name} live site screenshot in dark mode"),
         ("width", "1280"),
         ("height", "800"),
         ("loading", "lazy"),
@@ -757,7 +766,7 @@ fn work_card(mut b: html.Buffer, p: Project, direction: str) {
     b.close("a")
     b.close("div")
 
-    if p.image.len() > 0 {
+    if p.image_light.len() > 0 {
         render_project_shot(mut b, p)
     } else {
         b.open("div", [("class", "work-preview")])

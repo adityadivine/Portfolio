@@ -2393,6 +2393,18 @@ html[data-theme="light"] .hero-github-gif {
   transform: scale(1.03);
 }
 
+.work-shot-light {
+  display: none;
+}
+
+html[data-theme="light"] .work-shot-light {
+  display: block;
+}
+
+html[data-theme="light"] .work-shot-dark {
+  display: none;
+}
+
 .work-actions {
   display: flex;
   align-items: center;

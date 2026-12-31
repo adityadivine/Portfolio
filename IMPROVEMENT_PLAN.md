@@ -31,6 +31,8 @@ The workbench keeps the portfolio's VS Code Dark+/Light+ palette and verified re
 ### Portfolio features
 
 - [x] Replaced the featured project slate with BugRewind, DevTrack, TestAfterlife, and a More on GitHub card, using live GitHub Pages screenshots, accurate stacks, live-demo links, and updated project filters.
+- [x] Added paired light-mode and dark-mode screenshots for each featured project and switched previews automatically with the portfolio theme.
+- [x] Made motion snappier across reveals, layout transitions, hero typing, and ambient loops while preserving reduced-motion support.
 - [x] Added accessible project detail dialogs with the verified project summary, stack, repository link, and conditional live-demo link.
 - [x] Added technology filters and a list/timeline toggle for experience and education.
 - [x] Added a Commonwealth Bank role snapshot using details already present in the portfolio.
