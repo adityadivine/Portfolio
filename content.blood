@@ -24,6 +24,12 @@ pub const PROFILE_ROUTE: str = "assets/profile.jpg"
 pub const PROFILE_FILE: str = "assets/profile.jpg"
 pub const OG_IMAGE_ROUTE: str = "assets/og-card.png"
 pub const OG_IMAGE_FILE: str = "assets/og-card.png"
+pub const BUGREWIND_DEMO_URL: str = "https://adityadivine.github.io/BugRewind/"
+pub const DEVTRACK_DEMO_URL: str = "https://adityadivine.github.io/DevTrack/"
+pub const TESTAFTERLIFE_DEMO_URL: str = "https://adityadivine.github.io/TestAfterlife/"
+pub const BUGREWIND_SHOT_ROUTE: str = "assets/projects/bugrewind.png"
+pub const DEVTRACK_SHOT_ROUTE: str = "assets/projects/devtrack.png"
+pub const TESTAFTERLIFE_SHOT_ROUTE: str = "assets/projects/testafterlife.png"
 
 // ---------------------------------------------------------------------------
 // Structs
@@ -40,7 +46,9 @@ pub struct Project {
     pub description: str,
     pub stack: Vec<str>,
     pub url: str,
+    pub demo: str,
     pub preview: str,
+    pub image: str,
 }
 
 pub struct TimelineEntry {
@@ -84,16 +92,38 @@ pub fn socials() -> Vec<Social> {
 // Featured work
 // ---------------------------------------------------------------------------
 
-fn web_stack() -> Vec<str> {
-    let out: Vec<str> = Vec.with_capacity(8)
-    out.push("React.js")
+fn bugrewind_stack() -> Vec<str> {
+    let out: Vec<str> = Vec.with_capacity(7)
+    out.push("TypeScript")
+    out.push("React")
+    out.push("Python")
+    out.push("FastAPI")
+    out.push("Docker")
+    out.push("SQLite FTS5")
+    out.push("LangGraph")
+    out
+}
+
+fn devtrack_stack() -> Vec<str> {
+    let out: Vec<str> = Vec.with_capacity(6)
+    out.push("JavaScript")
     out.push("Node.js")
     out.push("Express.js")
     out.push("MongoDB")
-    out.push("JavaScript")
-    out.push("Bootstrap")
-    out.push("HTML")
-    out.push("CSS")
+    out.push("Mongoose")
+    out.push("JWT / OAuth")
+    out
+}
+
+fn testafterlife_stack() -> Vec<str> {
+    let out: Vec<str> = Vec.with_capacity(7)
+    out.push("Python")
+    out.push("FastAPI")
+    out.push("TypeScript")
+    out.push("React")
+    out.push("SQLite")
+    out.push("Docker")
+    out.push("Ollama")
     out
 }
 
@@ -101,30 +131,36 @@ pub fn projects() -> Vec<Project> {
     let out: Vec<Project> = Vec.with_capacity(4)
 
     out.push(Project {
+        name: "BUGREWIND",
+        tagline: "Retrospective Defect Detection Lab",
+        description: "Local-first software archaeology lab that rewinds Git history, replays regression tests inside isolated offline Docker containers, and measures how much earlier bugs could have been detected.",
+        stack: bugrewind_stack(),
+        url: "https://github.com/adityadivine/BugRewind",
+        demo: BUGREWIND_DEMO_URL,
+        preview: "bugrewind",
+        image: BUGREWIND_SHOT_ROUTE,
+    })
+
+    out.push(Project {
         name: "DEVTRACK",
-        tagline: "Developer Productivity Platform",
-        description: "Full-stack developer tracking platform to manage DSA progress and job applications with dynamic UI updates and persistent data handling.",
-        stack: web_stack(),
+        tagline: "Coding Practice & Job Application Tracker",
+        description: "Full-stack productivity workspace for DSA practice, spaced-repetition reviews, and job applications, with JWT and Google OAuth, MongoDB persistence, CSV import/export, and an optional on-device Blink search assistant.",
+        stack: devtrack_stack(),
         url: "https://github.com/adityadivine/DevTrack",
+        demo: DEVTRACK_DEMO_URL,
         preview: "devtrack",
+        image: DEVTRACK_SHOT_ROUTE,
     })
 
     out.push(Project {
-        name: "WANDERLUST",
-        tagline: "Hotel Booking Platform",
-        description: "Full-stack hotel booking platform with dynamic listings, CRUD operations, and RESTful API integration for seamless data handling.",
-        stack: web_stack(),
-        url: "https://github.com/adityadivine/WanderLust",
-        preview: "wanderlust",
-    })
-
-    out.push(Project {
-        name: "OMNIFOOD",
-        tagline: "Responsive Food Delivery Web App",
-        description: "Responsive food delivery website built with modern UI/UX design principles, ensuring cross-device compatibility and optimized user experience.",
-        stack: web_stack(),
-        url: "https://github.com/adityadivine/Omnifood",
-        preview: "omnifood",
+        name: "TESTAFTERLIFE",
+        tagline: "Historical Test Archaeology Lab",
+        description: "Open-source software archaeology lab that resurrects deleted tests, reconstructs test genealogy across Git history, and investigates lost regression protection with fail-closed, approval-gated sandboxes.",
+        stack: testafterlife_stack(),
+        url: "https://github.com/adityadivine/TestAfterlife",
+        demo: TESTAFTERLIFE_DEMO_URL,
+        preview: "testafterlife",
+        image: TESTAFTERLIFE_SHOT_ROUTE,
     })
 
     let empty: Vec<str> = []
@@ -134,7 +170,9 @@ pub fn projects() -> Vec<Project> {
         description: "Explore additional repositories, experiments, and open-source work directly on GitHub.",
         stack: empty,
         url: GITHUB_URL,
+        demo: "",
         preview: "github",
+        image: "",
     })
 
     out

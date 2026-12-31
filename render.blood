@@ -509,7 +509,7 @@ fn display_heading(mut b: html.Buffer, id: str, cls: str, first: str, second: st
         ("class", cls.clone()),
         ("id", id.clone()),
         ("data-reveal", ""),
-        ("data-reveal-delay", "60"),
+        ("data-reveal-delay", "45"),
     ])
     b.text(first)
     b.raw_trusted("<br>")
@@ -531,7 +531,7 @@ fn render_hero(mut b: html.Buffer) {
         ("class", "display hero-title"),
         ("id", "hero-title"),
         ("data-reveal", ""),
-        ("data-reveal-delay", "70"),
+        ("data-reveal-delay", "50"),
     ])
     b.open("span", [("class", "hero-line")])
     b.text("Full-Stack")
@@ -545,13 +545,13 @@ fn render_hero(mut b: html.Buffer) {
     b.element("p", [
         ("class", "hero-sub"),
         ("data-reveal", ""),
-        ("data-reveal-delay", "150"),
+        ("data-reveal-delay", "110"),
     ], HERO_SUBTITLE)
 
     b.open("div", [
         ("class", "hero-actions"),
         ("data-reveal", ""),
-        ("data-reveal-delay", "230"),
+        ("data-reveal-delay", "170"),
     ])
     b.open("a", [("class", "btn btn-solid"), ("href", "#work")])
     b.text("View featured work")
@@ -694,7 +694,7 @@ fn mock_github(mut b: html.Buffer) {
     mock_term_line(mut b, true, "whoami")
     mock_term_line(mut b, false, "aditya raj · full-stack engineer")
     mock_term_line(mut b, true, "gh repo list adityadivine")
-    mock_term_line(mut b, false, "DevTrack  WanderLust  Omnifood  ...")
+    mock_term_line(mut b, false, "BugRewind  DevTrack  TestAfterlife  ...")
     mock_term_line(mut b, true, "open github.com/adityadivine")
     b.close("div")
     b.close("div")
@@ -713,13 +713,27 @@ fn render_mock(mut b: html.Buffer, kind: str) {
 }
 
 fn project_categories(p: Project) -> str {
-    if p.preview == "devtrack" || p.preview == "wanderlust" {
+    if p.preview == "bugrewind" || p.preview == "testafterlife" {
+        "frontend backend data devops"
+    } else if p.preview == "devtrack" {
         "frontend backend data"
-    } else if p.preview == "omnifood" {
-        "frontend"
     } else {
         "community"
     }
+}
+
+fn render_project_shot(mut b: html.Buffer, p: Project) {
+    b.open("div", [("class", "work-preview work-preview-shot")])
+    b.void_element("img", [
+        ("class", "work-shot"),
+        ("src", p.image.clone()),
+        ("alt", "${p.name} live site screenshot"),
+        ("width", "1280"),
+        ("height", "800"),
+        ("loading", "lazy"),
+        ("decoding", "async"),
+    ])
+    b.close("div")
 }
 
 fn work_card(mut b: html.Buffer, p: Project, direction: str) {
@@ -743,9 +757,13 @@ fn work_card(mut b: html.Buffer, p: Project, direction: str) {
     b.close("a")
     b.close("div")
 
-    b.open("div", [("class", "work-preview")])
-    render_mock(mut b, p.preview)
-    b.close("div")
+    if p.image.len() > 0 {
+        render_project_shot(mut b, p)
+    } else {
+        b.open("div", [("class", "work-preview")])
+        render_mock(mut b, p.preview)
+        b.close("div")
+    }
 
     b.open("div", [("class", "work-body")])
     b.element("p", [("class", "work-tagline")], p.tagline)
@@ -757,6 +775,19 @@ fn work_card(mut b: html.Buffer, p: Project, direction: str) {
         }
         b.close("ul")
     }
+    b.open("div", [("class", "work-actions")])
+    if p.demo.len() > 0 {
+        b.open("a", [
+            ("class", "btn btn-outline btn-sm work-demo-link"),
+            ("href", p.demo.clone()),
+            ("target", "_blank"),
+            ("rel", "noopener noreferrer"),
+            ("aria-label", "Open ${p.name} live demo (opens in a new tab)"),
+        ])
+        b.text("Live demo")
+        b.raw_trusted(ICON_ARROW_UP_RIGHT)
+        b.close("a")
+    }
     b.open("button", [
         ("class", "project-details-open"),
         ("type", "button"),
@@ -766,6 +797,7 @@ fn work_card(mut b: html.Buffer, p: Project, direction: str) {
     b.text("View project details")
     b.raw_trusted(ICON_ARROW_RIGHT)
     b.close("button")
+    b.close("div")
     b.close("div")
 
     b.close("article")
@@ -795,7 +827,7 @@ fn render_work(mut b: html.Buffer) {
         ("role", "group"),
         ("aria-label", "Project layout"),
         ("data-reveal", ""),
-        ("data-reveal-delay", "120"),
+        ("data-reveal-delay", "90"),
     ])
     b.open("button", [
         ("class", "toggle-btn is-active"),
@@ -837,7 +869,7 @@ fn render_work(mut b: html.Buffer) {
     b.open("div", [
         ("class", "work-grid"),
         ("id", "work-grid"),
-        ("data-reveal-stagger", "90"),
+        ("data-reveal-stagger", "65"),
     ])
     for i in 0..items.len() {
         if i % 2 == 0 {
@@ -863,16 +895,22 @@ fn render_work(mut b: html.Buffer) {
     b.element("h3", [("class", "project-dialog-label")], "Technology stack")
     b.open("ul", [("class", "stack-pills"), ("id", "project-dialog-stack"), ("aria-label", "Project technology stack")])
     b.close("ul")
+    b.open("div", [("class", "project-dialog-actions")])
     b.open("a", [("class", "btn btn-solid project-dialog-link"), ("id", "project-dialog-link"), ("href", GITHUB_URL), ("target", "_blank"), ("rel", "noopener noreferrer")])
     b.text("Open repository")
     b.raw_trusted(ICON_ARROW_UP_RIGHT)
     b.close("a")
+    b.open("a", [("class", "btn btn-outline project-dialog-link"), ("id", "project-dialog-demo"), ("href", "#"), ("target", "_blank"), ("rel", "noopener noreferrer"), ("hidden", "")])
+    b.text("Open live demo")
+    b.raw_trusted(ICON_ARROW_UP_RIGHT)
+    b.close("a")
+    b.close("div")
     b.close("dialog")
 
     b.open("div", [
         ("class", "work-foot"),
         ("data-reveal", ""),
-        ("data-reveal-delay", "180"),
+        ("data-reveal-delay", "135"),
     ])
     b.element("p", [("class", "work-foot-note")], "//// Explore the full collection of my engineering work.")
     b.open("a", [
@@ -948,7 +986,7 @@ fn render_about(mut b: html.Buffer) {
     b.open("div", [
         ("class", "about-copy"),
         ("data-reveal", ""),
-        ("data-reveal-delay", "100"),
+        ("data-reveal-delay", "75"),
     ])
     b.open("p", [])
     b.text("I'm a ")
@@ -968,7 +1006,7 @@ fn render_about(mut b: html.Buffer) {
         ("class", "role-snapshot"),
         ("aria-label", "Verified professional role summary"),
         ("data-reveal", ""),
-        ("data-reveal-delay", "140"),
+        ("data-reveal-delay", "105"),
     ])
     b.open("div", [("class", "role-snapshot-body")])
     b.element("p", [("class", "role-snapshot-label")], "// Verified role snapshot")
@@ -992,7 +1030,7 @@ fn render_about(mut b: html.Buffer) {
     b.open("div", [
         ("class", "follow-row"),
         ("data-reveal", ""),
-        ("data-reveal-delay", "220"),
+        ("data-reveal-delay", "165"),
     ])
     b.element("span", [("class", "follow-label")], "Follow me:")
     let ss = socials()
@@ -1007,7 +1045,7 @@ fn render_about(mut b: html.Buffer) {
         ("download", "Aditya-2026.pdf"),
         ("aria-label", "Download CV (PDF)"),
         ("data-reveal", ""),
-        ("data-reveal-delay", "280"),
+        ("data-reveal-delay", "210"),
     ])
     b.element("span", [("class", "split-label")], "Download CV")
     b.open("span", [("class", "split-icon"), ("aria-hidden", "true")])
@@ -1060,7 +1098,7 @@ fn render_experience(mut b: html.Buffer) {
     b.close("div")
 
     let rows = experience()
-    b.open("div", [("class", "xp-list"), ("data-reveal-stagger", "70")])
+    b.open("div", [("class", "xp-list"), ("data-reveal-stagger", "50")])
     for i in 0..rows.len() {
         experience_row(mut b, rows[i])
     }
@@ -1093,7 +1131,7 @@ fn render_capabilities(mut b: html.Buffer) {
     display_heading(mut b, "what-i-do-title", "display", "What I", "Do")
 
     let caps = capabilities()
-    b.open("div", [("class", "cap-list"), ("data-reveal-stagger", "80")])
+    b.open("div", [("class", "cap-list"), ("data-reveal-stagger", "55")])
     for i in 0..caps.len() {
         capability_row(mut b, caps[i])
     }
@@ -1197,7 +1235,7 @@ fn render_tech_stack(mut b: html.Buffer) {
     b.open("ul", [
         ("class", "tech-grid"),
         ("aria-label", "Tools and technologies"),
-        ("data-reveal-stagger", "35"),
+        ("data-reveal-stagger", "25"),
     ])
     for i in 0..items.len() {
         tech_tile(mut b, items[i])
@@ -1236,7 +1274,7 @@ fn render_awards(mut b: html.Buffer) {
 
     let aw = awards()
     let certs = certifications()
-    b.open("div", [("class", "awards-grid"), ("data-reveal-stagger", "90")])
+    b.open("div", [("class", "awards-grid"), ("data-reveal-stagger", "65")])
     recognition_list(mut b, "Honors & Awards", "0${aw.len()}", aw)
     recognition_list(mut b, "Certifications", "0${certs.len()}", certs)
     b.close("div")
@@ -1321,12 +1359,12 @@ fn render_contact(mut b: html.Buffer) {
     b.element("p", [
         ("class", "contact-lead"),
         ("data-reveal", ""),
-        ("data-reveal-delay", "100"),
+        ("data-reveal-delay", "75"),
     ], "Have a role in mind, a product to ship, or a hard problem worth solving? Send a note — my inbox is open.")
     b.open("div", [
         ("class", "contact-direct"),
         ("data-reveal", ""),
-        ("data-reveal-delay", "160"),
+        ("data-reveal-delay", "120"),
     ])
     b.element("p", [("class", "contact-direct-label")], "// Direct lines")
     contact_link(mut b, "mailto:${EMAIL}", EMAIL, ICON_MAIL, false)
@@ -1341,7 +1379,7 @@ fn render_contact(mut b: html.Buffer) {
         ("novalidate", "novalidate"),
         ("aria-label", "Contact form"),
         ("data-reveal", ""),
-        ("data-reveal-delay", "180"),
+        ("data-reveal-delay", "135"),
     ])
 
     b.open("div", [("class", "form-row")])
@@ -1380,7 +1418,7 @@ fn render_contact(mut b: html.Buffer) {
     b.open("p", [
         ("class", "colophon"),
         ("data-reveal", ""),
-        ("data-reveal-delay", "220"),
+        ("data-reveal-delay", "165"),
     ])
     b.text("Rendered in ")
     b.open("a", [("href", BLOOD_URL), ("target", "_blank"), ("rel", "noopener noreferrer")])

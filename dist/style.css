@@ -2260,8 +2260,19 @@ html[data-theme="light"] .hero-github-gif {
   list-style: none;
 }
 
-.project-dialog-link {
+.project-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-top: 18px;
+}
+
+.project-dialog-link {
+  margin-top: 0;
+}
+
+.project-dialog-link[hidden] {
+  display: none;
 }
 
 .toggle-btn {
@@ -2359,6 +2370,46 @@ html[data-theme="light"] .hero-github-gif {
   background: var(--bg-base);
   border-bottom: 1px solid var(--border-subtle);
   overflow: hidden;
+}
+
+.work-preview.work-preview-shot {
+  padding: 0;
+  background: var(--bg-panel);
+}
+
+.work-shot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.work-card:hover .work-shot {
+  transform: scale(1.03);
+}
+
+.work-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 14px;
+}
+
+.work-actions .work-demo-link {
+  padding: 5px 10px;
+  font-size: 11px;
+}
+
+.work-actions .work-demo-link .ic {
+  width: 12px;
+  height: 12px;
+}
+
+.work-actions .project-details-open {
+  margin-top: 0;
 }
 
 .work-body {

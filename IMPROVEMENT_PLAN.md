@@ -30,8 +30,8 @@ The workbench keeps the portfolio's VS Code Dark+/Light+ palette and verified re
 
 ### Portfolio features
 
-- [x] Added project filters for frontend, backend, data, and DevOps. No featured project currently lists DevOps, so that filter displays an empty-state message.
-- [x] Added accessible project detail dialogs with the existing verified project summary, stack, and repository link.
+- [x] Replaced the featured project slate with BugRewind, DevTrack, TestAfterlife, and a More on GitHub card, using live GitHub Pages screenshots, accurate stacks, live-demo links, and updated project filters.
+- [x] Added accessible project detail dialogs with the verified project summary, stack, repository link, and conditional live-demo link.
 - [x] Added technology filters and a list/timeline toggle for experience and education.
 - [x] Added a Commonwealth Bank role snapshot using details already present in the portfolio.
 - [x] Added clear clipboard and CV download feedback, and retained contact validation and mailto status feedback.
@@ -40,7 +40,7 @@ The workbench keeps the portfolio's VS Code Dark+/Light+ palette and verified re
 
 ### Reliability and checks
 
-- [x] Added a static export smoke check for the HTML, stylesheet, script, favicon, portrait, CV, and Open Graph image.
+- [x] Added a static export smoke check for the HTML, stylesheet, script, favicon, portrait, CV, Open Graph image, and project screenshots.
 - [x] Added a GitHub Actions workflow for Blood tests/check/lint, static export, Playwright browser smoke checks, and a downloadable `dist/` artifact.
 - [x] Added responsive browser checks at 1280, 1024, 768, and 390 pixels, plus navigation, theme, filters, project dialog, panel toggles, contact validation, focus, and button-label checks.
 - [x] Extended browser smoke coverage for collapsible Explorer folders, panel close/reopen, keyboard resizing, the wide command launcher, theme shortcut, and actionable menu entries.
@@ -50,12 +50,11 @@ The workbench keeps the portfolio's VS Code Dark+/Light+ palette and verified re
 
 ## Needs information or access
 
-- [ ] **Public project material:** provide live demo URLs and project screenshots if you want the cards to use real product images. The current CSS previews remain in place until then.
 - [ ] **Deeper professional case study:** provide non-confidential project details and outcomes you approve for publication. The current role snapshot uses only existing resume facts.
 - [ ] **Certificate links:** provide public credential URLs; certificate names are already listed.
 - [ ] **Contact delivery:** choose a form provider or mail service and provide its configuration before replacing the mailto flow with a server endpoint. Server-side validation and spam protection depend on that endpoint.
 - [ ] **Social preview verification:** provide the public site URL so the Open Graph image can use an absolute URL and be checked by social preview tools.
-- [ ] **Publishing:** configure the repository's GitHub Pages target and deployment permissions. CI currently uploads `dist/` as an artifact and does not publish the site.
+- [x] **Publishing:** production deploys run through the Vercel project `aditya-work` from `main` (`https://code-aditya.vercel.app`); CI verifies the Blood checks, export, and browser smoke suite.
 
 ## Verification result
 
