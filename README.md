@@ -55,8 +55,6 @@ The project has no Node.js runtime dependency for the site itself. Node/Playwrig
 │   └── workflows/
 │       └── ci.yml             # GitHub Actions: Blood checks, export, Playwright, artifact upload
 ├── dist/                      # Generated static export (output of the exporter)
-├── PLAN.md                    # Original design blueprint and layout specification
-├── IMPROVEMENT_PLAN.md        # Feature status and items that need public URLs/credentials
 └── README.md
 ```
 
@@ -226,12 +224,11 @@ After changes, rerun `blood test`, `blood check`, `blood run portfolio.export.ma
 5. Installs Node.js 20 and Playwright in the runner temp directory, installs Chromium, serves `dist/` on port 4173, and runs `scripts/portfolio-smoke.cjs`.
 6. Uploads the exported `dist/` directory as the `portfolio-dist` workflow artifact.
 
-Production is deployed from `main` through the Vercel project `aditya-work` (`https://code-aditya.vercel.app`), which builds the checked-in `dist/` output. `dist/` is self-contained and can also be deployed to any static host; remaining optional items that need credentials or approved project material are tracked in `IMPROVEMENT_PLAN.md`.
+Production is deployed from `main` through the Vercel project `aditya-work` (`https://code-aditya.vercel.app`), which builds the checked-in `dist/` output. `dist/` is self-contained and can also be deployed to any static host.
 
 ---
 
 ## Notes
 
-- All resume facts shown on the site are intentional and content-driven; there are no fabricated metrics or placeholder case studies. `IMPROVEMENT_PLAN.md` lists optional additions that require public URLs, approved project details, or a form backend.
+- All resume facts shown on the site are intentional and content-driven; there are no fabricated metrics or placeholder case studies.
 - The CV served at `/Aditya-2027.pdf` is Aditya's real supplied PDF.
-- The site's design blueprint and historical layout specification live in `PLAN.md`; current feature status lives in `IMPROVEMENT_PLAN.md`.
