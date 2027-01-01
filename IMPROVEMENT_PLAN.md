@@ -24,7 +24,7 @@ The workbench keeps the portfolio's VS Code Dark+/Light+ palette and verified re
 - [x] Added responsive rules for desktop, laptop, tablet, and phone layouts. Reduced-motion settings remain supported.
 - [x] Tightened phone layouts so the command palette and application bar stay inside the viewport, and made the responsive right panel scale with the window.
 - [x] Added alternating scroll-in motion for project cards and moved About Me directly below the hero.
-- [x] Switched the contact form to open a prefilled Gmail draft on desktop (same-tab Gmail fallback when popups are blocked, `mailto:` as a last resort) and to hand off to the device mail app with a prefilled `mailto:` draft on phones and tablets.
+- [x] Switched the contact form to submit directly from the page through Web3Forms, with in-page sending/success/error states and a honeypot field; neither Gmail nor a mail app needs to open on desktop or mobile.
 - [x] Removed the contact colophon line from the page.
 - [x] Updated the Explorer tree caret alignment, rounded all four active-tab corners, and styled the CHIPSET wordmark's lowercase orange i.
 - [x] Replaced the downloadable CV with the exact `Aditya-2027.pdf` supplied by Aditya.
@@ -55,7 +55,6 @@ The workbench keeps the portfolio's VS Code Dark+/Light+ palette and verified re
 
 - [ ] **Deeper professional case study:** provide non-confidential project details and outcomes you approve for publication. The current role snapshot uses only existing resume facts.
 - [ ] **Certificate links:** provide public credential URLs; certificate names are already listed.
-- [ ] **Contact delivery:** choose a form provider or mail service and provide its configuration before replacing the mailto flow with a server endpoint. Server-side validation and spam protection depend on that endpoint.
 - [ ] **Social preview verification:** provide the public site URL so the Open Graph image can use an absolute URL and be checked by social preview tools.
 - [x] **Publishing:** production deploys run through the Vercel project `aditya-work` from `main` (`https://code-aditya.vercel.app`); CI verifies the Blood checks, export, and browser smoke suite.
 

@@ -1391,6 +1391,20 @@ fn render_contact(mut b: html.Buffer) {
         ("data-reveal-delay", "135"),
     ])
 
+    b.void_element("input", [
+        ("type", "hidden"),
+        ("name", "access_key"),
+        ("value", WEB3FORMS_ACCESS_KEY),
+    ])
+    b.void_element("input", [
+        ("type", "checkbox"),
+        ("name", "botcheck"),
+        ("class", "form-honeypot"),
+        ("tabindex", "-1"),
+        ("autocomplete", "off"),
+        ("aria-hidden", "true"),
+    ])
+
     b.open("div", [("class", "form-row")])
     form_field(mut b, "first-name", "First Name", "text", "Your first name", "given-name", true)
     form_field(mut b, "last-name", "Last Name", "text", "Your last name", "family-name", true)

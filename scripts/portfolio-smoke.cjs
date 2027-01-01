@@ -19,6 +19,26 @@ async function chooseTheme(page, command) {
   await page.locator(`[data-cmd="${command}"]`).click();
 }
 
+function formField(postData, name) {
+  const match = String(postData || '').match(new RegExp(`name="${name}"\\r?\\n\\r?\\n([^\\r\\n]*)`));
+  return match ? match[1] : '';
+}
+
+async function stubWeb3Forms(page) {
+  const requests = [];
+  await page.route('https://api.web3forms.com/submit', async (route) => {
+    const request = route.request();
+    requests.push({ method: request.method(), postData: request.postData() || '' });
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      headers: { 'access-control-allow-origin': '*' },
+      body: JSON.stringify({ success: true, message: 'Email sent' }),
+    });
+  });
+  return requests;
+}
+
 (async () => {
   const browser = await chromium.launch({ headless: true });
   try {
@@ -281,32 +301,51 @@ async function chooseTheme(page, command) {
     await desktop.locator('#first-name').fill('Aditya');
     assert.equal(await desktop.locator('#first-name').getAttribute('aria-invalid'), null);
 
-    // A valid submission opens a prefilled Gmail compose draft.
+    // A valid submission posts directly to Web3Forms and shows an in-page confirmation.
     await desktop.locator('#last-name').fill('Raj');
     await desktop.locator('#email').fill('aditya@example.com');
     await desktop.locator('#subject').fill('Hello');
     await desktop.locator('#message').fill('Test message');
-    const gmailOpen = await desktop.evaluate(() => {
-      const calls = [];
-      const originalOpen = window.open;
-      window.open = (url, target) => {
-        calls.push({ url: String(url), target });
-        return { opener: window, closed: false };
-      };
-      try {
-        document.getElementById('contact-form').requestSubmit();
-      } finally {
-        window.open = originalOpen;
-      }
-      return calls;
-    });
-    assert.equal(gmailOpen.length, 1, 'Submitting a valid contact form should open Gmail compose');
-    assert.equal(gmailOpen[0].target, '_blank');
-    assert.match(gmailOpen[0].url,
-      /^https:\/\/mail\.google\.com\/mail\/\?view=cm&fs=1&tf=1&to=aditya\.swe\.work%40gmail\.com&su=Hello&body=Test%20message/);
-    assert.match(await desktop.locator('#form-status').innerText(), /Gmail/i);
+    const web3Requests = await stubWeb3Forms(desktop);
+    const popups = [];
+    desktop.on('popup', (popup) => popups.push(popup));
+    await desktop.locator('#send-btn').click();
+    await desktop.waitForFunction(() => document.getElementById('form-status').textContent.includes('Message sent'));
+    assert.equal(web3Requests.length, 1, 'Submitting a valid contact form should POST once to Web3Forms');
+    assert.equal(web3Requests[0].method, 'POST');
+    assert.equal(formField(web3Requests[0].postData, 'access_key'), '69fb03dc-2d10-43f8-bdf0-c8a560f78d77');
+    assert.equal(formField(web3Requests[0].postData, 'subject'), 'Hello');
+    assert.equal(formField(web3Requests[0].postData, 'from_name'), 'Aditya Raj');
+    assert.equal(formField(web3Requests[0].postData, 'name'), 'Aditya Raj');
+    assert.equal(formField(web3Requests[0].postData, 'email'), 'aditya@example.com');
+    assert.equal(formField(web3Requests[0].postData, 'replyto'), 'aditya@example.com');
+    assert.equal(formField(web3Requests[0].postData, 'message'), 'Test message');
+    assert.equal(popups.length, 0, 'The contact form should not open Gmail or a mail app');
+    assert.match(await desktop.locator('#form-status').innerText(), /Message sent/i);
+    assert.equal(await desktop.locator('#send-btn').isDisabled(), false);
+    assert.equal(await desktop.locator('#send-btn .btn-label').innerText(), 'Send message');
+    assert.equal(await desktop.locator('#first-name').inputValue(), '', 'A successful submission should reset the form');
 
-    // On phones, the form hands off to the device mail app via mailto instead of opening Gmail in the browser.
+    // A failed submission keeps the message and shows an error with the direct email fallback.
+    await desktop.unroute('https://api.web3forms.com/submit');
+    await desktop.route('https://api.web3forms.com/submit', (route) => route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      headers: { 'access-control-allow-origin': '*' },
+      body: JSON.stringify({ success: false, message: 'Temporary failure' }),
+    }));
+    await desktop.locator('#first-name').fill('Aditya');
+    await desktop.locator('#last-name').fill('Raj');
+    await desktop.locator('#email').fill('aditya@example.com');
+    await desktop.locator('#message').fill('Please keep this message');
+    await desktop.locator('#send-btn').click();
+    await desktop.waitForFunction(() => document.getElementById('form-status').textContent.includes('Could not send'));
+    assert.match(await desktop.locator('#form-status').innerText(), /aditya\.swe\.work@gmail\.com/);
+    assert.equal(await desktop.locator('#message').inputValue(), 'Please keep this message');
+    assert.equal(await desktop.locator('#send-btn').isDisabled(), false);
+    await desktop.unroute('https://api.web3forms.com/submit');
+
+    // On phones, the form submits directly to Web3Forms too — no Gmail or mail-app handoff.
     const mobileContext = await browser.newContext({
       viewport: { width: 390, height: 844 },
       userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
@@ -315,35 +354,25 @@ async function chooseTheme(page, command) {
     });
     const mobile = await mobileContext.newPage();
     mobile.on('pageerror', (error) => pageErrors.push(error.message));
+    const mobileRequests = await stubWeb3Forms(mobile);
+    const mobilePopups = [];
+    mobile.on('popup', (popup) => mobilePopups.push(popup));
     const mobileResponse = await mobile.goto(baseURL, { waitUntil: 'domcontentloaded' });
     assert(mobileResponse && mobileResponse.ok(), `Mobile contact page failed to load: ${mobileResponse && mobileResponse.status()}`);
     await mobile.locator('#contact').scrollIntoViewIfNeeded();
     await mobile.locator('#first-name').fill('Aditya');
     await mobile.locator('#last-name').fill('Raj');
     await mobile.locator('#email').fill('aditya@example.com');
-    await mobile.locator('#subject').fill('Hello');
-    await mobile.locator('#message').fill('Test message');
-    const mobileSubmit = await mobile.evaluate(() => {
-      const calls = [];
-      const originalOpen = window.open;
-      window.open = (...args) => {
-        calls.push(args);
-        return { opener: window, closed: false };
-      };
-      try {
-        document.getElementById('contact-form').requestSubmit();
-      } finally {
-        window.open = originalOpen;
-      }
-      return {
-        calls,
-        status: document.getElementById('form-status').textContent,
-        label: document.querySelector('#send-btn .btn-label').textContent,
-      };
-    });
-    assert.equal(mobileSubmit.calls.length, 0, 'Phones should hand off to the mail app instead of opening Gmail in a browser tab');
-    assert.match(mobileSubmit.status, /mail app/i);
-    assert.match(mobileSubmit.label, /mail app/i);
+    await mobile.locator('#subject').fill('Hello from mobile');
+    await mobile.locator('#message').fill('Test mobile message');
+    await mobile.locator('#send-btn').click();
+    await mobile.waitForFunction(() => document.getElementById('form-status').textContent.includes('Message sent'));
+    assert.equal(mobileRequests.length, 1, 'Mobile submissions should POST directly to Web3Forms');
+    assert.equal(formField(mobileRequests[0].postData, 'message'), 'Test mobile message');
+    assert.equal(formField(mobileRequests[0].postData, 'subject'), 'Hello from mobile');
+    assert.equal(mobilePopups.length, 0, 'Mobile submissions should not open Gmail or a mail app');
+    assert.equal(await mobile.locator('#send-btn .btn-label').innerText(), 'Send message');
+    assert.equal(await mobile.locator('#first-name').inputValue(), '');
     await mobileContext.close();
 
     assert.equal(await desktop.locator('[data-split-toggle]').count(), 0, 'The redundant split editor control should be removed');

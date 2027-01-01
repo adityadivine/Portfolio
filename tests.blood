@@ -8,6 +8,7 @@ test "content: profile constants" {
     assert NAME == "Aditya Raj"
     assert ROLE == "Full-Stack Software Engineer"
     assert EMAIL == "aditya.swe.work@gmail.com"
+    assert WEB3FORMS_ACCESS_KEY == "69fb03dc-2d10-43f8-bdf0-c8a560f78d77"
     assert PHONE_DISPLAY == "+91 6205345832"
     assert SIDEBAR_BIO.contains("I make computers do things they were perfectly happy not doing.")
     assert HERO_SUBTITLE.contains("React.js")
@@ -314,12 +315,17 @@ test "render: interactions markup" {
     assert page.contains("id=\"form-status\"")
     assert page.contains("role=\"status\"")
     assert page.contains("aria-live=\"polite\"")
-    assert SITE_JS.contains("function isMobileDevice(")
-    assert SITE_JS.contains("function gmailComposeUrl(")
-    assert SITE_JS.contains("https://mail.google.com/mail/?view=cm&fs=1&tf=1")
-    assert SITE_JS.contains("window.location.href = mailto")
-    assert SITE_JS.contains("Opening your mail app with your message")
-    assert SITE_JS.contains("target.location.href = gmail")
+    assert page.contains("name=\"access_key\"")
+    assert page.contains("value=\"69fb03dc-2d10-43f8-bdf0-c8a560f78d77\"")
+    assert page.contains("name=\"botcheck\"")
+    assert SITE_CSS.contains(".form-honeypot")
+    assert SITE_JS.contains("https://api.web3forms.com/submit")
+    assert SITE_JS.contains("new FormData()")
+    assert SITE_JS.contains("Message sent. Thanks")
+    assert SITE_JS.contains("Could not send your message")
+    assert !SITE_JS.contains("mail.google.com")
+    assert !SITE_JS.contains("mailto:")
+    assert !SITE_JS.contains("openEmailDraft")
     assert !page.contains("Rendered in Blood")
     assert !page.contains("colophon")
     assert !SITE_CSS.contains(".colophon")
