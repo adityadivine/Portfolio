@@ -16,8 +16,8 @@ test "content: profile constants" {
     assert HERO_SUBTITLE.contains("GitHub Actions CI/CD")
     assert PHONE_HREF == "tel:+916205345832"
     assert COMPANY == "Commonwealth Bank"
-    assert CV_ROUTE == "Aditya-2026.pdf"
-    assert CV_FILE == "assets/Aditya-2026.pdf"
+    assert CV_ROUTE == "Aditya-2027.pdf"
+    assert CV_FILE == "assets/Aditya-2027.pdf"
     assert PROFILE_ROUTE == "assets/profile.jpg"
 }
 
@@ -154,8 +154,8 @@ test "render: page builds without latched buffer errors" {
     assert page.contains("src=\"script.js\"")
     assert page.contains("src=\"assets/profile.jpg\"")
     assert page.contains("href=\"favicon.svg\"")
-    assert page.contains("href=\"Aditya-2026.pdf\"")
-    assert page.contains("download=\"Aditya-2026.pdf\"")
+    assert page.contains("href=\"Aditya-2027.pdf\"")
+    assert page.contains("download=\"Aditya-2027.pdf\"")
 }
 
 test "render: IDE shell landmarks" {

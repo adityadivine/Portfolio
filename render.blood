@@ -306,9 +306,9 @@ fn render_sidebar(mut b: html.Buffer) {
     b.close("button")
     b.open("div", [("class", "explorer-children"), ("id", "explorer-assets")])
     explorer_item(mut b, "profile.jpg", "about", ICON_USER, false)
-    b.open("a", [("class", "explorer-item explorer-file-link"), ("href", CV_ROUTE), ("download", "Aditya-2026.pdf")])
+    b.open("a", [("class", "explorer-item explorer-file-link"), ("href", CV_ROUTE), ("download", "Aditya-2027.pdf")])
     b.raw_trusted(ICON_DOWNLOAD)
-    b.element("span", [], "Aditya-2026.pdf")
+    b.element("span", [], "Aditya-2027.pdf")
     b.close("a")
     b.close("div")
     b.close("nav")
@@ -352,7 +352,7 @@ fn render_sidebar(mut b: html.Buffer) {
     b.open("a", [
         ("class", "split-btn"),
         ("href", CV_ROUTE),
-        ("download", "Aditya-2026.pdf"),
+        ("download", "Aditya-2027.pdf"),
         ("aria-label", "Download CV (PDF)"),
     ])
     b.element("span", [("class", "split-label")], "Download CV")
@@ -1051,7 +1051,7 @@ fn render_about(mut b: html.Buffer) {
     b.open("a", [
         ("class", "split-btn"),
         ("href", CV_ROUTE),
-        ("download", "Aditya-2026.pdf"),
+        ("download", "Aditya-2027.pdf"),
         ("aria-label", "Download CV (PDF)"),
         ("data-reveal", ""),
         ("data-reveal-delay", "210"),

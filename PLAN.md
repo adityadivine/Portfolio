@@ -38,7 +38,7 @@ main.blood           # http.App layer "Portfolio", route table, main() on http:/
 export.blood         # portfolio.export.main — writes dist/ (index.html, style.css, script.js, assets)
 tests.blood          # Content, render, and route tests (blood test)
 assets/profile.jpg   # Portrait / avatar photo
-assets/Aditya-2026.pdf  # Download CV target (replace with your own PDF anytime)
+assets/Aditya-2027.pdf  # Download CV target (replace with your own PDF anytime)
 ```
 
 ### Commands
@@ -60,7 +60,7 @@ blood run portfolio.export.main           # static export into dist/
 | `/style.css` | `SITE_CSS` (`text/css; charset=utf-8`) |
 | `/script.js` | `SITE_JS` (`text/javascript; charset=utf-8`) |
 | `/assets/profile.jpg` | Profile photo bytes (`image/jpeg`) |
-| `/Aditya-2026.pdf` | CV PDF bytes (`application/pdf`) |
+| `/Aditya-2027.pdf` | CV PDF bytes (`application/pdf`) |
 | `/favicon.svg` | Monochrome "AR" mark (`image/svg+xml`) |
 | `/robots.txt` | `User-agent: * / Allow: /` |
 
@@ -129,7 +129,7 @@ Server notes: `http.serve(3000)` binds `127.0.0.1` only. Unknown paths return `4
   - GraduationCap: `B.Tech CSE • 9.965 CGPA`
   - Mail: `adityadivinepc@gmail.com` (mailto link + copy icon button → clipboard + toast)
   - Phone: `+91 6205345832` (`tel:+916205345832`)
-- **Download CV split button:** bordered two-cell control — left `Download CV`, right download icon cell separated by 1px divider. Links to `/Aditya-2026.pdf` (`download` attribute).
+- **Download CV split button:** bordered two-cell control — left `Download CV`, right download icon cell separated by 1px divider. Links to `/Aditya-2027.pdf` (`download` attribute).
 - **Bottom pinned Get in.touch block** (`margin-top: auto`, top hairline border): small tab-like label `Get in.touch` with subtle bottom underline; 2-button row: white **Email me** (`mailto:`) + outlined dark **GitHub** (new tab).
 
 ### C. Center Editor Viewport (fluid, scrolls with page)
@@ -155,7 +155,7 @@ Server notes: `http.serve(3000)` binds `127.0.0.1` only. Unknown paths return `4
 
 ---
 
-## 5. Exact Content Mapping (Verified from Aditya-2026.pdf)
+## 5. Exact Content Mapping (Verified from Aditya-2027.pdf)
 
 ### Hero (`<!-- Hero section -->`)
 - **Headline:** `Full-Stack / Software Engineer`
@@ -266,7 +266,7 @@ Giant `#181818` `KEEP BUILDING` with slash hatch row (hatch above text).
 ## 7. Static Assets Checklist
 
 - `assets/profile.jpg` — profile photo (already present; used for sidebar avatar + about portrait).
-- `assets/Aditya-2026.pdf` — CV PDF generated from the verified resume data above (replace with your own anytime; served at `/Aditya-2026.pdf` and exported to `dist/Aditya-2026.pdf`).
+- `assets/Aditya-2027.pdf` — CV PDF generated from the verified resume data above (replace with your own anytime; served at `/Aditya-2027.pdf` and exported to `dist/Aditya-2027.pdf`).
 - Project previews are pure CSS/HTML wireframes (no screenshots required).
 
 ---
@@ -278,7 +278,7 @@ Giant `#181818` `KEEP BUILDING` with slash hatch row (hatch above text).
 3. `render.blood` — `render_page() -> html.Buffer`; inline icon/tech SVG helpers; components: tab bar, sidebar, hero, work grid + CSS previews, watermarks, about, experience rows, capabilities, tech tiles, awards/certs, contact form, status bar, command palette overlay, toast container; `FAVICON_SVG`, `ROBOTS_TXT`.
 4. `styles.blood` — `SITE_CSS` with all tokens/layout/components/responsive rules above.
 5. `script.blood` — `SITE_JS` implementing clock, tabs, scroll-spy, view toggle, copy toast, palette, form, gutter.
-6. `main.blood` — route table (`/`, `/index.html`, `/style.css`, `/script.js`, `/assets/profile.jpg`, `/Aditya-2026.pdf`, `/favicon.svg`, `/robots.txt`), `route_response(route, profile, cv)`, `layer Portfolio(profile, cv): http.App`, `main()`; load profile + CV bytes from `assets/` at startup (missing files degrade to 404).
-7. `export.blood` — `portfolio.export.main` writes `dist/index.html`, `style.css`, `script.js`, `favicon.svg`, `robots.txt`, `assets/profile.jpg`, `Aditya-2026.pdf`.
+6. `main.blood` — route table (`/`, `/index.html`, `/style.css`, `/script.js`, `/assets/profile.jpg`, `/Aditya-2027.pdf`, `/favicon.svg`, `/robots.txt`), `route_response(route, profile, cv)`, `layer Portfolio(profile, cv): http.App`, `main()`; load profile + CV bytes from `assets/` at startup (missing files degrade to 404).
+7. `export.blood` — `portfolio.export.main` writes `dist/index.html`, `style.css`, `script.js`, `favicon.svg`, `robots.txt`, `assets/profile.jpg`, `Aditya-2027.pdf`.
 8. `tests.blood` — content assertions, render assertions (`html.Buffer.error` is none + key strings), route/response assertions.
 9. Verify: `blood test`, `blood check`, `blood lint`, `blood build portfolio.main -o portfolio.exe`, run server, curl every route, static export smoke test, browser check at 1440 / 1024 / 390px with zero console errors.

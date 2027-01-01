@@ -20,17 +20,17 @@
       if (charIndex >= heroTexts[lineIndex].length) {
         lineIndex++;
         charIndex = 0;
-        window.setTimeout(typeHero, 180);
+        window.setTimeout(typeHero, 110);
       } else {
-        window.setTimeout(typeHero, 65);
+        window.setTimeout(typeHero, 45);
       }
     }
-    window.setTimeout(typeHero, 200);
+    window.setTimeout(typeHero, 100);
   }
 
 
   var EMAIL = "aditya.swe.work@gmail.com";
-  var CV_PATH = "Aditya-2026.pdf";
+  var CV_PATH = "Aditya-2027.pdf";
 
   function $(selector, root) {
     return (root || document).querySelector(selector);
@@ -279,7 +279,7 @@
         root.classList.remove("sidebar-closing");
         root.classList.add("sidebar-hidden");
         explorerCloseTimer = null;
-      }, 460);
+      }, 340);
     }
     if (explorerActivityButton) {
       explorerActivityButton.setAttribute("aria-pressed", visible ? "true" : "false");
@@ -348,7 +348,7 @@
         root.classList.remove("index-closing", "index-open-responsive");
         root.classList.add("index-hidden");
         indexCloseTimer = null;
-      }, 460);
+      }, 340);
     }
     if (pageIndex) pageIndex.setAttribute("aria-hidden", open ? "false" : "true");
     indexToggleButtons.forEach(function (button) {
@@ -933,7 +933,7 @@
       paletteMotion = paletteSurface.animate([
         { transform: startTransform, opacity: startOpacity, boxShadow: "0 12px 40px rgba(0, 0, 0, 0.6)" },
         { transform: "translate(0px, 0px) scale(1, 1)", opacity: 1, boxShadow: "0 18px 52px rgba(0, 0, 0, 0.5)" },
-      ], { duration: 640, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "both" });
+      ], { duration: 460, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "both" });
     }
     if (paletteInput) {
       paletteInput.value = "";
@@ -978,7 +978,7 @@
     if (cmd === "download-cv") {
       var a = document.createElement("a");
       a.href = CV_PATH;
-      a.setAttribute("download", "Aditya-2026.pdf");
+      a.setAttribute("download", "Aditya-2027.pdf");
       a.style.display = "none";
       document.body.appendChild(a);
       a.click();
@@ -1140,15 +1140,15 @@
       }
       var parent = el.parentElement;
       if (parent && parent.hasAttribute && parent.hasAttribute("data-reveal-stagger")) {
-        var step = parseInt(parent.getAttribute("data-reveal-stagger") || "60", 10);
-        if (isNaN(step) || step < 0) step = 60;
+        var step = parseInt(parent.getAttribute("data-reveal-stagger") || "45", 10);
+        if (isNaN(step) || step < 0) step = 45;
         var index = 0;
         var sibling = el.previousElementSibling;
         while (sibling) {
           if (sibling.hasAttribute && sibling.hasAttribute("data-reveal")) index++;
           sibling = sibling.previousElementSibling;
         }
-        el.style.setProperty("--reveal-delay", Math.min(index * step, 420) + "ms");
+        el.style.setProperty("--reveal-delay", Math.min(index * step, 300) + "ms");
       }
     });
     var revealObserver = new IntersectionObserver(function (entries, observer) {

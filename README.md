@@ -38,7 +38,7 @@ The project has no Node.js runtime dependency for the site itself. Node/Playwrig
 ├── tests.blood                # Blood unit tests (content, rendered markup, routes)
 ├── assets/
 │   ├── profile.jpg            # Portrait used in the Explorer profile header
-│   ├── Aditya-2026.pdf        # Downloadable CV (served inline and copied to dist/)
+│   ├── Aditya-2027.pdf        # Downloadable CV (served inline and copied to dist/)
 │   ├── og-card.png            # 1200×630 Open Graph / social preview card
 │   └── projects/
 │       ├── bugrewind-light.png      # BugRewind light-mode screenshot
@@ -78,13 +78,13 @@ Locally generated files such as `dist/`, `portfolio.exe`, `server.out`, `server.
 
 - **`assets/`:** Static media read by both the HTTP server and the exporter.
   - `profile.jpg`: Explorer/portrait image.
-  - `Aditya-2026.pdf`: the real downloadable CV; served at `/Aditya-2026.pdf` and copied to `dist/Aditya-2026.pdf`.
+  - `Aditya-2027.pdf`: the real downloadable CV; served at `/Aditya-2027.pdf` and copied to `dist/Aditya-2027.pdf`.
   - `og-card.png`: VS Code-style social preview card referenced by `og:image` and `twitter:image`.
   - `projects/`: live GitHub Pages screenshots used by the featured work cards, served at `/assets/projects/*.png` and copied to `dist/assets/projects/`.
 - **`scripts/`:** Asset-generation and browser-test helpers, not part of the Blood runtime.
   - `portfolio-smoke.cjs`: Playwright checks for layout, responsive widths (1280, 1024, 768, 390 px), theme commands, Explorer toggles, panel resizing, filters, project dialog, form validation, focus handling, and accessible button labels.
   - `make_og_card.py`: rebuilds `assets/og-card.png`.
-  - `make_cv.py`: optional CV PDF generator; the site currently ships `assets/Aditya-2026.pdf`.
+  - `make_cv.py`: optional CV PDF generator; the site currently ships `assets/Aditya-2027.pdf`.
 - **`.github/workflows/`:** CI configuration. `ci.yml` installs Blood 0.0.25, runs `blood test`, `blood check`, `blood lint`, exports `dist/`, installs Playwright/Chromium, serves `dist/` on port 4173, runs the browser smoke script, and uploads `dist/` as a workflow artifact.
 - **`dist/`:** Generated static site ready for any static host (GitHub Pages, Netlify, Cloudflare Pages, S3, etc.). It is fully rebuilt by `blood run portfolio.export.main`; do not edit it by hand.
 
@@ -109,7 +109,7 @@ Locally generated files such as `dist/`, `portfolio.exe`, `server.out`, `server.
 | `/style.css` | `SITE_CSS` (`text/css; charset=utf-8`) |
 | `/script.js` | `SITE_JS` (`text/javascript; charset=utf-8`) |
 | `/assets/profile.jpg` | Portrait (`image/jpeg`) |
-| `/Aditya-2026.pdf` | CV PDF (`application/pdf`, inline) |
+| `/Aditya-2027.pdf` | CV PDF (`application/pdf`, inline) |
 | `/favicon.svg` | Inline monogram favicon (`image/svg+xml`) |
 | `/robots.txt` | Allow-all robots file (`text/plain`) |
 | `/assets/og-card.png` | Social preview image (`image/png`) |
@@ -129,7 +129,7 @@ Locally generated files such as `dist/`, `portfolio.exe`, `server.out`, `server.
 3. Copies the portrait, CV, Open Graph card, and project screenshots into `dist/`.
 4. Runs a built-in smoke check that confirms the HTML references the stylesheet, script, favicon, portrait, CV, OG image, and project screenshots, and that every exported asset is non-empty.
 
-HTML uses relative paths (`style.css`, `script.js`, `assets/profile.jpg`, `Aditya-2026.pdf`, `assets/og-card.png`, `assets/projects/*.png`), so the exported `dist/` works from a subpath or even opened directly from disk.
+HTML uses relative paths (`style.css`, `script.js`, `assets/profile.jpg`, `Aditya-2027.pdf`, `assets/og-card.png`, `assets/projects/*.png`), so the exported `dist/` works from a subpath or even opened directly from disk.
 
 ### Frontend features
 
@@ -203,7 +203,7 @@ If `PORTFOLIO_URL` is omitted, the script defaults to `http://127.0.0.1:4173/`.
 ## Editing content and assets
 
 - **Text, projects, experience, links, skills:** edit `content.blood`. The renderer, tests, and route/asset constants all read from it.
-- **Downloadable CV:** replace `assets/Aditya-2026.pdf` and keep the route/name constants in sync if the filename changes. The exporter copies this file to `dist/`.
+- **Downloadable CV:** replace `assets/Aditya-2027.pdf` and keep the route/name constants in sync if the filename changes. The exporter copies this file to `dist/`.
 - **Portrait:** replace `assets/profile.jpg`.
 - **Social card:** replace `assets/og-card.png` (or regenerate it with `python scripts/make_og_card.py`).
 - **Project screenshots:** replace the `assets/projects/{bugrewind,devtrack,testafterlife}-{light,dark}.png` files with fresh 1280×800 screenshots of each live GitHub Pages site; keep the `image_light` and `image_dark` constants in `content.blood` in sync.
@@ -233,5 +233,5 @@ Production is deployed from `main` through the Vercel project `aditya-work` (`ht
 ## Notes
 
 - All resume facts shown on the site are intentional and content-driven; there are no fabricated metrics or placeholder case studies. `IMPROVEMENT_PLAN.md` lists optional additions that require public URLs, approved project details, or a form backend.
-- The CV served at `/Aditya-2026.pdf` is Aditya's real supplied PDF.
+- The CV served at `/Aditya-2027.pdf` is Aditya's real supplied PDF.
 - The site's design blueprint and historical layout specification live in `PLAN.md`; current feature status lives in `IMPROVEMENT_PLAN.md`.
