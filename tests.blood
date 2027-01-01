@@ -275,7 +275,6 @@ test "render: verified resume copy" {
     assert !page.contains("Build Responsive &amp; Real World Websites")
     assert page.contains("Let&#39;s Work")
     assert page.contains("Together")
-    assert page.contains("https://github.com/anomalyco/blood")
 }
 
 test "render: interactions markup" {
@@ -315,6 +314,12 @@ test "render: interactions markup" {
     assert page.contains("id=\"form-status\"")
     assert page.contains("role=\"status\"")
     assert page.contains("aria-live=\"polite\"")
+    assert SITE_JS.contains("function gmailComposeUrl(")
+    assert SITE_JS.contains("https://mail.google.com/mail/?view=cm&fs=1&tf=1")
+    assert SITE_JS.contains("target.location.href = gmail")
+    assert !page.contains("Rendered in Blood")
+    assert !page.contains("colophon")
+    assert !SITE_CSS.contains(".colophon")
     // stylesheet / script constants are non-empty and carry key selectors
     assert SITE_CSS.contains("--bg-base: #1E1E1E")
     assert SITE_CSS.contains("--bg-panel: #252526")

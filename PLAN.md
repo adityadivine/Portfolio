@@ -24,7 +24,7 @@ The aesthetic merges an authentic code-editor shell (top tab bar, fixed left pro
 | `framer-motion` | Vanilla JS + CSS transitions only (subtle, snappy micro-interactions; no scroll-reveal hide/show, no bounce) |
 | `next/font/google` | `<link>` tags for **Inter** + **JetBrains Mono** with system-font fallbacks (site still looks right offline) |
 | `src/data/portfolio.ts` | `content.blood` — single source of truth for all resume data |
-| Contact form backend | Client-side `mailto:` composer with loading + confirmation state, plus direct email/LinkedIn fallback links |
+| Contact form backend | Client-side prefilled Gmail compose draft, with same-tab Gmail fallback when popups are blocked and `mailto:` as a last resort, plus direct email/LinkedIn links |
 
 ### File Structure (actual Blood project)
 
@@ -244,8 +244,7 @@ Giant `#181818` `KEEP BUILDING` with slash hatch row (hatch above text).
   - Row 2: Email address (type=email, required)
   - Row 3: Subject
   - Row 4: Message (textarea, required)
-  - Submit: white button `Send message` with send icon; JS prevents default, builds a `mailto:` URL (`to`, `subject`, `body`), opens it, switches button to loading text `Opening email…`, then shows status `Your email app should open with the message pre-filled.` and resets after 3s. Status line has `role="status"`/`aria-live="polite"`.
-- **Colophon line:** `Rendered in Blood · served natively · exported as static HTML.` (Blood links to https://github.com/anomalyco/blood).
+  - Submit: white button `Send message` with send icon; JS prevents default, builds a prefilled Gmail compose URL (`to`, `subject`, `body`), opens it in a new tab, and falls back to same-tab Gmail navigation when popups are blocked (with `mailto:` as a last resort). The button switches to `Opening Gmail…` and resets after the launch attempt. Status line has `role="status"`/`aria-live="polite"`.
 
 ---
 

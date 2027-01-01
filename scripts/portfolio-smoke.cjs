@@ -281,6 +281,31 @@ async function chooseTheme(page, command) {
     await desktop.locator('#first-name').fill('Aditya');
     assert.equal(await desktop.locator('#first-name').getAttribute('aria-invalid'), null);
 
+    // A valid submission opens a prefilled Gmail compose draft.
+    await desktop.locator('#last-name').fill('Raj');
+    await desktop.locator('#email').fill('aditya@example.com');
+    await desktop.locator('#subject').fill('Hello');
+    await desktop.locator('#message').fill('Test message');
+    const gmailOpen = await desktop.evaluate(() => {
+      const calls = [];
+      const originalOpen = window.open;
+      window.open = (url, target) => {
+        calls.push({ url: String(url), target });
+        return { opener: window, closed: false };
+      };
+      try {
+        document.getElementById('contact-form').requestSubmit();
+      } finally {
+        window.open = originalOpen;
+      }
+      return calls;
+    });
+    assert.equal(gmailOpen.length, 1, 'Submitting a valid contact form should open Gmail compose');
+    assert.equal(gmailOpen[0].target, '_blank');
+    assert.match(gmailOpen[0].url,
+      /^https:\/\/mail\.google\.com\/mail\/\?view=cm&fs=1&tf=1&to=aditya\.swe\.work%40gmail\.com&su=Hello&body=Test%20message/);
+    assert.match(await desktop.locator('#form-status').innerText(), /Gmail/i);
+
     assert.equal(await desktop.locator('[data-split-toggle]').count(), 0, 'The redundant split editor control should be removed');
 
     // Workbench menu shortcuts are discoverable and keyboard-operable.

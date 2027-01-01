@@ -24,7 +24,8 @@ The workbench keeps the portfolio's VS Code Dark+/Light+ palette and verified re
 - [x] Added responsive rules for desktop, laptop, tablet, and phone layouts. Reduced-motion settings remain supported.
 - [x] Tightened phone layouts so the command palette and application bar stay inside the viewport, and made the responsive right panel scale with the window.
 - [x] Added alternating scroll-in motion for project cards and moved About Me directly below the hero.
-- [x] Switched the contact form to open a prefilled Gmail draft, with a mailto fallback when the browser blocks the new tab.
+- [x] Switched the contact form to open a prefilled Gmail draft, falling back to same-tab Gmail navigation when popups are blocked and to `mailto:` only as a last resort.
+- [x] Removed the contact colophon line from the page.
 - [x] Updated the Explorer tree caret alignment, rounded all four active-tab corners, and styled the CHIPSET wordmark's lowercase orange i.
 - [x] Replaced the downloadable CV with the exact `Aditya-2027.pdf` supplied by Aditya.
 

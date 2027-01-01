@@ -767,18 +767,44 @@
   });
 
   /* ---------------------------------------------------------------- */
-  /* Contact form (Gmail draft with mailto fallback)                   */
+  /* Contact form (Gmail compose, same-tab fallback, mailto last)      */
   /* ---------------------------------------------------------------- */
 
+  function gmailComposeUrl(subject, body) {
+    return "https://mail.google.com/mail/?view=cm&fs=1&tf=1" +
+      "&to=" + encodeURIComponent(EMAIL) +
+      "&su=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+  }
+
   function openEmailDraft(subject, body) {
+    var gmail = gmailComposeUrl(subject, body);
     var mailto = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    var params = new URLSearchParams({ view: "cm", fs: "1", to: EMAIL, su: subject, body: body });
-    var compose = window.open("https://mail.google.com/mail/?" + params.toString(), "_blank");
-    if (compose) {
-      try { compose.opener = null; } catch (err) {}
-    } else {
-      window.location.href = mailto;
+    var compose = null;
+    try {
+      compose = window.open(gmail, "_blank");
+    } catch (err) {
+      compose = null;
     }
+    if (compose && !compose.closed) {
+      try { compose.opener = null; } catch (err) {}
+      return true;
+    }
+    var target = window;
+    try {
+      if (window.top && window.top !== window.self) target = window.top;
+    } catch (err) {
+      target = window;
+    }
+    try {
+      target.location.href = gmail;
+    } catch (err) {
+      window.location.href = gmail;
+    }
+    window.setTimeout(function () {
+      if (!document.hidden) window.location.href = mailto;
+    }, 1500);
+    return false;
   }
 
   var form = document.getElementById("contact-form");
