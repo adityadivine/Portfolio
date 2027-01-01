@@ -1424,18 +1424,6 @@ fn render_contact(mut b: html.Buffer) {
 
     b.close("div")
 
-    b.open("p", [
-        ("class", "colophon"),
-        ("data-reveal", ""),
-        ("data-reveal-delay", "165"),
-    ])
-    b.text("Rendered in ")
-    b.open("a", [("href", BLOOD_URL), ("target", "_blank"), ("rel", "noopener noreferrer")])
-    b.text("Blood")
-    b.close("a")
-    b.text(" · served natively · exported as static HTML.")
-    b.close("p")
-
     b.close("section")
 }
 
