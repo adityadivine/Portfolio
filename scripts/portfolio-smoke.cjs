@@ -306,6 +306,46 @@ async function chooseTheme(page, command) {
       /^https:\/\/mail\.google\.com\/mail\/\?view=cm&fs=1&tf=1&to=aditya\.swe\.work%40gmail\.com&su=Hello&body=Test%20message/);
     assert.match(await desktop.locator('#form-status').innerText(), /Gmail/i);
 
+    // On phones, the form hands off to the device mail app via mailto instead of opening Gmail in the browser.
+    const mobileContext = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
+      hasTouch: true,
+      isMobile: true,
+    });
+    const mobile = await mobileContext.newPage();
+    mobile.on('pageerror', (error) => pageErrors.push(error.message));
+    const mobileResponse = await mobile.goto(baseURL, { waitUntil: 'domcontentloaded' });
+    assert(mobileResponse && mobileResponse.ok(), `Mobile contact page failed to load: ${mobileResponse && mobileResponse.status()}`);
+    await mobile.locator('#contact').scrollIntoViewIfNeeded();
+    await mobile.locator('#first-name').fill('Aditya');
+    await mobile.locator('#last-name').fill('Raj');
+    await mobile.locator('#email').fill('aditya@example.com');
+    await mobile.locator('#subject').fill('Hello');
+    await mobile.locator('#message').fill('Test message');
+    const mobileSubmit = await mobile.evaluate(() => {
+      const calls = [];
+      const originalOpen = window.open;
+      window.open = (...args) => {
+        calls.push(args);
+        return { opener: window, closed: false };
+      };
+      try {
+        document.getElementById('contact-form').requestSubmit();
+      } finally {
+        window.open = originalOpen;
+      }
+      return {
+        calls,
+        status: document.getElementById('form-status').textContent,
+        label: document.querySelector('#send-btn .btn-label').textContent,
+      };
+    });
+    assert.equal(mobileSubmit.calls.length, 0, 'Phones should hand off to the mail app instead of opening Gmail in a browser tab');
+    assert.match(mobileSubmit.status, /mail app/i);
+    assert.match(mobileSubmit.label, /mail app/i);
+    await mobileContext.close();
+
     assert.equal(await desktop.locator('[data-split-toggle]').count(), 0, 'The redundant split editor control should be removed');
 
     // Workbench menu shortcuts are discoverable and keyboard-operable.
