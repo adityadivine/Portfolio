@@ -6,7 +6,7 @@ namespace portfolio
 //   2 = `/style.css`               8 = `/assets/og-card.png`
 //   3 = `/script.js`               9 = `/assets/projects/bugrewind-light.png`
 //   4 = `/assets/profile.jpg`     10 = `/assets/projects/bugrewind-dark.png`
-//   5 = `/Aditya-2026.pdf`        11 = `/assets/projects/devtrack-light.png`
+//   5 = `/Aditya-2027.pdf`        11 = `/assets/projects/devtrack-light.png`
 //                                 12 = `/assets/projects/devtrack-dark.png`
 //                                 13 = `/assets/projects/testafterlife-light.png`
 //                                 14 = `/assets/projects/testafterlife-dark.png`
@@ -16,7 +16,7 @@ pub fn profile_bytes() -> Vec<u8> needs { std.sys.Fs } fails { std.sys.IoError }
     std.sys.Fs.read(PROFILE_FILE)?
 }
 
-/// The CV PDF as bytes, or `IoError` when `assets/Aditya-2026.pdf` is missing.
+/// The CV PDF as bytes, or `IoError` when `assets/Aditya-2027.pdf` is missing.
 pub fn cv_bytes() -> Vec<u8> needs { std.sys.Fs } fails { std.sys.IoError } {
     std.sys.Fs.read(CV_FILE)?
 }
@@ -64,7 +64,7 @@ pub fn routes() -> Vec<http.Endpoint> {
     out.push(http.get_route("/style.css"))
     out.push(http.get_route("/script.js"))
     out.push(http.get_route("/assets/profile.jpg"))
-    out.push(http.get_route("/Aditya-2026.pdf"))
+    out.push(http.get_route("/Aditya-2027.pdf"))
     out.push(http.get_route("/favicon.svg"))
     out.push(http.get_route("/robots.txt"))
     out.push(http.get_route("/assets/og-card.png"))
@@ -101,11 +101,11 @@ pub fn route_response(route: u32, profile: Vec<u8>, cv: Vec<u8>, og: Vec<u8>, bu
         }
         5u32 => {
             if cv.is_empty() {
-                http.Response.text(404, "CV PDF not found — add assets/Aditya-2026.pdf")
+                http.Response.text(404, "CV PDF not found — add assets/Aditya-2027.pdf")
             } else {
                 http.Response.bytes(200, cv.clone())
                     .with_content_type("application/pdf")
-                    .with_added_header("Content-Disposition", "inline; filename=\"Aditya-2026.pdf\"")
+                    .with_added_header("Content-Disposition", "inline; filename=\"Aditya-2027.pdf\"")
             }
         }
         6u32 => http.Response.text(200, FAVICON_SVG.clone()).with_content_type("image/svg+xml"),

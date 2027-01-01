@@ -64,10 +64,10 @@ fn write_site() needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std
         std.sys.IoError { .. } => []
     }
     if cv.len() > 0 {
-        let _ = std.sys.Fs.write("dist/Aditya-2026.pdf", cv)?
-        std.sys.Stdio.eprintln("copied CV PDF: dist/Aditya-2026.pdf")
+        let _ = std.sys.Fs.write("dist/Aditya-2027.pdf", cv)?
+        std.sys.Stdio.eprintln("copied CV PDF: dist/Aditya-2027.pdf")
     } else {
-        std.sys.Stdio.eprintln("note: assets/Aditya-2026.pdf not found — dist/Aditya-2026.pdf was not written")
+        std.sys.Stdio.eprintln("note: assets/Aditya-2027.pdf not found — dist/Aditya-2027.pdf was not written")
     }
     smoke_check()?
 }
@@ -93,7 +93,7 @@ fn smoke_check() needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, st
     require_reference(page, "src=\"script.js\"", "interaction script")?
     require_reference(page, "href=\"favicon.svg\"", "favicon")?
     require_reference(page, "src=\"assets/profile.jpg\"", "portrait")?
-    require_reference(page, "href=\"Aditya-2026.pdf\"", "CV")?
+    require_reference(page, "href=\"Aditya-2027.pdf\"", "CV")?
     require_reference(page, "property=\"og:image\" content=\"assets/og-card.png\"", "Open Graph image")?
     require_reference(page, "src=\"assets/projects/bugrewind-light.png\"", "BugRewind light screenshot")?
     require_reference(page, "src=\"assets/projects/bugrewind-dark.png\"", "BugRewind dark screenshot")?
@@ -106,7 +106,7 @@ fn smoke_check() needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, st
     require_nonempty("dist/script.js", "interaction script")?
     require_nonempty("dist/favicon.svg", "favicon")?
     require_nonempty("dist/assets/profile.jpg", "portrait")?
-    require_nonempty("dist/Aditya-2026.pdf", "CV")?
+    require_nonempty("dist/Aditya-2027.pdf", "CV")?
     require_nonempty("dist/assets/og-card.png", "Open Graph image")?
     require_nonempty("dist/assets/projects/bugrewind-light.png", "BugRewind light screenshot")?
     require_nonempty("dist/assets/projects/bugrewind-dark.png", "BugRewind dark screenshot")?

@@ -34,7 +34,7 @@ pub const SITE_JS: str = r###"/* Aditya Raj — VS Code-inspired portfolio inter
 
 
   var EMAIL = "aditya.swe.work@gmail.com";
-  var CV_PATH = "Aditya-2026.pdf";
+  var CV_PATH = "Aditya-2027.pdf";
 
   function $(selector, root) {
     return (root || document).querySelector(selector);
@@ -982,7 +982,7 @@ pub const SITE_JS: str = r###"/* Aditya Raj — VS Code-inspired portfolio inter
     if (cmd === "download-cv") {
       var a = document.createElement("a");
       a.href = CV_PATH;
-      a.setAttribute("download", "Aditya-2026.pdf");
+      a.setAttribute("download", "Aditya-2027.pdf");
       a.style.display = "none";
       document.body.appendChild(a);
       a.click();

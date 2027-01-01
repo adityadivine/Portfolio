@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate assets/Aditya-2026.pdf from the verified portfolio data.
+"""Generate assets/Aditya-2027.pdf from the verified portfolio data.
 
 Pure-Python PDF writer using the base-14 Helvetica fonts, so the CV is a real
 text PDF (selectable, ATS-friendly) with no third-party PDF dependency.
@@ -10,7 +10,7 @@ import os
 from PIL import ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "assets", "Aditya-2026.pdf")
+OUT = os.path.join(ROOT, "assets", "Aditya-2027.pdf")
 
 PAGE_W, PAGE_H = 612.0, 792.0
 MARGIN = 48.0
@@ -372,7 +372,7 @@ def write_pdf(end_y):
         b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>",
         b"<< /Length " + str(len(content)).encode() + b" >>\nstream\n" + content + b"endstream",
         (
-            b"<< /Title " + pdf_string("Aditya Raj — Resume 2026")
+            b"<< /Title " + pdf_string("Aditya Raj — Resume 2027")
             + b" /Author " + pdf_string("Aditya Raj")
             + b" /Subject " + pdf_string("Full-Stack Software Engineer — Resume")
             + b" /Creator " + pdf_string("Portfolio CV generator (Blood)")
