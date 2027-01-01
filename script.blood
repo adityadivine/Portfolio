@@ -771,68 +771,29 @@ pub const SITE_JS: str = r###"/* Aditya Raj — VS Code-inspired portfolio inter
   });
 
   /* ---------------------------------------------------------------- */
-  /* Contact form (Gmail compose on desktop, mail app on mobile)       */
+  /* Contact form (direct Web3Forms submission)                        */
   /* ---------------------------------------------------------------- */
 
-  function isMobileDevice() {
-    if (navigator.userAgentData && navigator.userAgentData.mobile) return true;
-    var ua = navigator.userAgent || "";
-    if (/Android|iPhone|iPad|iPod|Mobile|IEMobile|Opera Mini/i.test(ua)) return true;
-    return navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
-  }
-
-  function gmailComposeUrl(subject, body) {
-    return "https://mail.google.com/mail/?view=cm&fs=1&tf=1" +
-      "&to=" + encodeURIComponent(EMAIL) +
-      "&su=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(body);
-  }
-
-  function openEmailDraft(subject, body) {
-    var mailto = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    if (isMobileDevice()) {
-      window.location.href = mailto;
-      return true;
-    }
-    var gmail = gmailComposeUrl(subject, body);
-    var compose = null;
-    try {
-      compose = window.open(gmail, "_blank");
-    } catch (err) {
-      compose = null;
-    }
-    if (compose && !compose.closed) {
-      try { compose.opener = null; } catch (err) {}
-      return true;
-    }
-    var target = window;
-    try {
-      if (window.top && window.top !== window.self) target = window.top;
-    } catch (err) {
-      target = window;
-    }
-    try {
-      target.location.href = gmail;
-    } catch (err) {
-      window.location.href = gmail;
-    }
-    window.setTimeout(function () {
-      if (!document.hidden) window.location.href = mailto;
-    }, 1500);
-    return false;
-  }
+  var WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
   var form = document.getElementById("contact-form");
   if (form) {
     var sendBtn = document.getElementById("send-btn");
     var sendLabel = sendBtn ? $(".btn-label", sendBtn) : null;
     var statusEl = document.getElementById("form-status");
-    var resetTimer = null;
+    var submitting = false;
 
     var setStatus = function (text, cls) {
       if (!statusEl) return;
       statusEl.textContent = text;
       statusEl.className = "form-status" + (cls ? " " + cls : "");
+    };
+
+    var clearInvalid = function () {
+      ["first-name", "last-name", "email", "subject", "message"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.removeAttribute("aria-invalid");
+      });
     };
 
     form.addEventListener("input", function (event) {
@@ -842,6 +803,7 @@ pub const SITE_JS: str = r###"/* Aditya Raj — VS Code-inspired portfolio inter
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+      if (submitting) return;
       var value = function (id) {
         var el = document.getElementById(id);
         return el ? (el.value || "").trim() : "";
@@ -879,21 +841,59 @@ pub const SITE_JS: str = r###"/* Aditya Raj — VS Code-inspired portfolio inter
 
       var fullName = (firstName + " " + lastName).trim();
       var subjectLine = subject || ("Portfolio enquiry from " + fullName);
-      var body = message + "\n\n— " + fullName + "\n" + email;
-      var mobile = isMobileDevice();
-      if (sendBtn) {
-        sendBtn.disabled = true;
-        if (sendLabel) sendLabel.textContent = mobile ? "Opening mail app…" : "Opening Gmail…";
-      }
-      setStatus(mobile ? "Opening your mail app with your message…" : "Opening a Gmail draft with your message…", "");
-      openEmailDraft(subjectLine, body);
+      var accessKeyEl = form.querySelector('input[name="access_key"]');
+      var accessKey = accessKeyEl ? accessKeyEl.value : "";
+      var honeypot = form.querySelector('input[name="botcheck"]');
 
-      if (resetTimer) window.clearTimeout(resetTimer);
-      resetTimer = window.setTimeout(function () {
+      if (honeypot && honeypot.checked) {
+        setStatus("Message sent. Thanks — I'll get back to you soon.", "is-ok");
+        form.reset();
+        clearInvalid();
+        return;
+      }
+
+      var payload = new FormData();
+      payload.append("access_key", accessKey);
+      payload.append("subject", subjectLine);
+      payload.append("from_name", fullName);
+      payload.append("name", fullName);
+      payload.append("email", email);
+      payload.append("replyto", email);
+      payload.append("message", message);
+
+      submitting = true;
+      if (sendBtn) sendBtn.disabled = true;
+      if (sendLabel) sendLabel.textContent = "Sending…";
+      setStatus("Sending your message…", "");
+
+      fetch(WEB3FORMS_ENDPOINT, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: payload
+      }).then(function (response) {
+        return response.json().catch(function () { return {}; }).then(function (data) {
+          if (!response.ok || !data || (data.success !== true && data.success !== "true")) {
+            var detail = data && data.message ? data.message : "Request failed";
+            throw new Error(detail);
+          }
+          return data;
+        });
+      }).then(function () {
+        if (sendLabel) sendLabel.textContent = "Message sent";
+        setStatus("Message sent. Thanks — I'll get back to you soon.", "is-ok");
+        form.reset();
+        clearInvalid();
+      }).catch(function (error) {
+        if (window.console && window.console.warn) {
+          window.console.warn("Contact form submission failed:", error);
+        }
+        if (sendLabel) sendLabel.textContent = "Send message";
+        setStatus("Could not send your message. Please try again, or email " + EMAIL + " directly.", "is-err");
+      }).then(function () {
+        submitting = false;
         if (sendBtn) sendBtn.disabled = false;
         if (sendLabel) sendLabel.textContent = "Send message";
-        setStatus(mobile ? "If your mail app did not open, email " + EMAIL + " directly." : "If Gmail did not open, email " + EMAIL + " directly.", "is-ok");
-      }, 1200);
+      });
     });
   }
 

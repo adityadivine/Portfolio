@@ -7,6 +7,7 @@ namespace portfolio
 pub const NAME: str = "Aditya Raj"
 pub const ROLE: str = "Full-Stack Software Engineer"
 pub const EMAIL: str = "aditya.swe.work@gmail.com"
+pub const WEB3FORMS_ACCESS_KEY: str = "69fb03dc-2d10-43f8-bdf0-c8a560f78d77"
 pub const PHONE_DISPLAY: str = "+91 6205345832"
 pub const PHONE_HREF: str = "tel:+916205345832"
 pub const LOCATION_SHORT: str = "Bengaluru, IN"
