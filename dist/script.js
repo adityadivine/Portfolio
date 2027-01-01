@@ -767,8 +767,15 @@
   });
 
   /* ---------------------------------------------------------------- */
-  /* Contact form (Gmail compose, same-tab fallback, mailto last)      */
+  /* Contact form (Gmail compose on desktop, mail app on mobile)       */
   /* ---------------------------------------------------------------- */
+
+  function isMobileDevice() {
+    if (navigator.userAgentData && navigator.userAgentData.mobile) return true;
+    var ua = navigator.userAgent || "";
+    if (/Android|iPhone|iPad|iPod|Mobile|IEMobile|Opera Mini/i.test(ua)) return true;
+    return navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+  }
 
   function gmailComposeUrl(subject, body) {
     return "https://mail.google.com/mail/?view=cm&fs=1&tf=1" +
@@ -778,8 +785,12 @@
   }
 
   function openEmailDraft(subject, body) {
-    var gmail = gmailComposeUrl(subject, body);
     var mailto = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    if (isMobileDevice()) {
+      window.location.href = mailto;
+      return true;
+    }
+    var gmail = gmailComposeUrl(subject, body);
     var compose = null;
     try {
       compose = window.open(gmail, "_blank");
@@ -865,18 +876,19 @@
       var fullName = (firstName + " " + lastName).trim();
       var subjectLine = subject || ("Portfolio enquiry from " + fullName);
       var body = message + "\n\n— " + fullName + "\n" + email;
+      var mobile = isMobileDevice();
       if (sendBtn) {
         sendBtn.disabled = true;
-        if (sendLabel) sendLabel.textContent = "Opening Gmail…";
+        if (sendLabel) sendLabel.textContent = mobile ? "Opening mail app…" : "Opening Gmail…";
       }
-      setStatus("Opening a Gmail draft with your message…", "");
+      setStatus(mobile ? "Opening your mail app with your message…" : "Opening a Gmail draft with your message…", "");
       openEmailDraft(subjectLine, body);
 
       if (resetTimer) window.clearTimeout(resetTimer);
       resetTimer = window.setTimeout(function () {
         if (sendBtn) sendBtn.disabled = false;
         if (sendLabel) sendLabel.textContent = "Send message";
-        setStatus("If Gmail did not open, email " + EMAIL + " directly.", "is-ok");
+        setStatus(mobile ? "If your mail app did not open, email " + EMAIL + " directly." : "If Gmail did not open, email " + EMAIL + " directly.", "is-ok");
       }, 1200);
     });
   }

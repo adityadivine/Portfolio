@@ -70,7 +70,7 @@ Locally generated files such as `dist/`, `portfolio.exe`, `server.out`, `server.
 | `content.blood` | Single source of truth for all portfolio content and constants (`NAME`, `ROLE`, `EMAIL`, `CV_ROUTE`, project lists, experience, tech stack, certifications, socials, icons). Update content here rather than editing rendered HTML. |
 | `render.blood` | Builds the complete document with `html.Buffer`: `<head>` metadata, Open Graph/Twitter tags, theme bootstrap, workbench chrome, every page section, project dialog, command palette, toast container, status bar, favicon, and `robots.txt`. |
 | `styles.blood` | Contains `SITE_CSS`. Defines VS Code Dark+ and Light+ tokens (`:root` and `html[data-theme="light"]`), the workbench layout, responsive breakpoints, animations, reduced-motion handling, and print styles. |
-| `script.blood` | Contains `SITE_JS`, a self-contained IIFE with no dependencies. Handles the IST clock, theme toggle/system preference/cross-tab sync, tabs, scroll-spy, breadcrumbs, Explorer tree, resizable panels, project/tech/experience controls, project detail dialog, command palette and shortcuts, contact validation + Gmail compose with same-tab/mailto fallbacks, clipboard toasts, and scroll reveals. |
+| `script.blood` | Contains `SITE_JS`, a self-contained IIFE with no dependencies. Handles the IST clock, theme toggle/system preference/cross-tab sync, tabs, scroll-spy, breadcrumbs, Explorer tree, resizable panels, project/tech/experience controls, project detail dialog, command palette and shortcuts, contact validation + Gmail compose on desktop with same-tab/mailto fallbacks and a mobile `mailto:` handoff to the device mail app, clipboard toasts, and scroll reveals. |
 | `export.blood` | `portfolio.export.main` writes the rendered HTML, CSS, JS, favicon, robots file, portrait, CV, social card, and project screenshots into `dist/`. It then runs a smoke check that verifies key HTML references and non-empty assets. |
 | `tests.blood` | Blood test suite covering profile/content constants, socials, rendered sections and verified copy, workbench markup, key CSS/JS hooks, static output content, and all fifteen route responses. |
 
@@ -138,7 +138,7 @@ HTML uses relative paths (`style.css`, `script.js`, `assets/profile.jpg`, `Adity
 - Collapsible Explorer workspace/assets folders with persisted state.
 - Featured work cards with real GitHub Pages screenshots that swap to match the active light/dark theme, live-demo links, project category filters, project detail `<dialog>`, experience list/timeline toggle, and tech-stack filters.
 - Command palette (`Ctrl/Cmd+K`), project/section search (`Ctrl/Cmd+Shift+F`), theme shortcut (`Ctrl/Cmd+B`), and `F6` focus cycling.
-- Contact form validation that opens a prefilled Gmail draft, falls back to same-tab Gmail navigation when popups are blocked, and uses `mailto:` only as a last resort.
+- Contact form validation that opens a prefilled Gmail draft on desktop (with same-tab Gmail fallback when popups are blocked) and hands off to the device mail app with a prefilled `mailto:` draft on phones and tablets.
 - Animated hero, scroll progress, scroll reveals, project card motion, and watermark drift, all disabled or simplified under `prefers-reduced-motion`.
 - Print stylesheet for a clean paper resume view.
 - Responsive layouts for desktop, laptop, tablet, and phone widths.
